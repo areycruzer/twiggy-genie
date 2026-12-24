@@ -1,10 +1,10 @@
 {
   "provenance": {
-    "startedAt": "2026-12-24T19:53:27.485Z",
-    "finishedAt": "2026-12-24T19:54:04.555Z",
-    "appOrigin": "http://127.0.0.1:3007",
+    "startedAt": "2026-12-24T19:59:22.156Z",
+    "finishedAt": "2026-12-24T19:59:47.728Z",
+    "appOrigin": "http://127.0.0.1:3015",
     "command": "npm run eval -- --require-model",
-    "commit": "e000bff827d06580e7996bf293d8ad6d0f81200d",
+    "commit": "01390f72e035c2f708b54d62184d25eb7f7ef830",
     "uncommittedSource": false,
     "defaultBudgetInr": 500,
     "followups": [
@@ -61,8 +61,8 @@
     "constraintViolations": 0,
     "violatingCases": [],
     "averageToolCalls": 2.675,
-    "averageLatencyMs": 925.95,
-    "p95LatencyMs": 1586,
+    "averageLatencyMs": 638.8,
+    "p95LatencyMs": 1044,
     "totalUsd": 0,
     "averageUsd": 0
   },
@@ -88,7 +88,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 60,
-      "elapsedMs": 1308,
+      "elapsedMs": 854,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -155,7 +155,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order b70fb230 totals ₹272. You can track it in Orders.",
+          "response": "Order placed. Your simulated order f620798d totals ₹272. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -203,7 +203,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 114,
-      "elapsedMs": 903,
+      "elapsedMs": 627,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -270,7 +270,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 063aa221 totals ₹483. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 64610bdb totals ₹483. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -320,7 +320,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 897,
+      "elapsedMs": 619,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -370,7 +370,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 315,
-      "elapsedMs": 709,
+      "elapsedMs": 473,
       "calls": 0,
       "costUsd": 0,
       "followups": [],
@@ -415,7 +415,7 @@
       "fixtureMismatch": "No open match for paneer biryani in Pune",
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 853,
+      "elapsedMs": 560,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -468,7 +468,7 @@
       "fixtureMismatch": "No open match for spice house 7 in Bengaluru",
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 774,
+      "elapsedMs": 540,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -522,7 +522,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 169,
-      "elapsedMs": 932,
+      "elapsedMs": 621,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -589,7 +589,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 706c8113 totals ₹92. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 397fb304 totals ₹92. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -636,7 +636,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 8,
-      "elapsedMs": 858,
+      "elapsedMs": 579,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -703,7 +703,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order a556a37c totals ₹462. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 891e3802 totals ₹462. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -753,7 +753,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 82,
-      "elapsedMs": 1591,
+      "elapsedMs": 1188,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -844,7 +844,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order f7d5e09f totals ₹187. You can track it in Orders.",
+          "response": "Order placed. Your simulated order dee70e31 totals ₹187. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -894,7 +894,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 796,
+      "elapsedMs": 594,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -944,7 +944,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 365,
-      "elapsedMs": 696,
+      "elapsedMs": 469,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -997,7 +997,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 911,
+      "elapsedMs": 650,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -1050,7 +1050,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 36,
-      "elapsedMs": 1573,
+      "elapsedMs": 966,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -1141,7 +1141,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 4895cd2d totals ₹100. You can track it in Orders.",
+          "response": "Order placed. Your simulated order a6a1eceb totals ₹100. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -1192,7 +1192,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 166,
-      "elapsedMs": 892,
+      "elapsedMs": 624,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -1259,7 +1259,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order ac5ea999 totals ₹204. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 23ad5f13 totals ₹204. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -1306,7 +1306,7 @@
       "fixtureMismatch": "No open match for chicken biryani in Delhi",
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 661,
+      "elapsedMs": 505,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -1359,7 +1359,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 127,
-      "elapsedMs": 1408,
+      "elapsedMs": 989,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -1450,7 +1450,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 7c340740 totals ₹322. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 8f4a44ea totals ₹322. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -1500,7 +1500,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 814,
+      "elapsedMs": 617,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -1550,7 +1550,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 278,
-      "elapsedMs": 617,
+      "elapsedMs": 465,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -1603,7 +1603,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 804,
+      "elapsedMs": 550,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -1656,7 +1656,7 @@
       "fixtureMismatch": "No open match for Desserts in Mumbai",
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 785,
+      "elapsedMs": 557,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -1710,7 +1710,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 160,
-      "elapsedMs": 866,
+      "elapsedMs": 562,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -1777,7 +1777,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order c84dcc3d totals ₹143. You can track it in Orders.",
+          "response": "Order placed. Your simulated order ca39f613 totals ₹143. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -1824,7 +1824,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 6,
-      "elapsedMs": 749,
+      "elapsedMs": 516,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -1891,7 +1891,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 8ab32b68 totals ₹456. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 83d8ca91 totals ₹456. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -1941,7 +1941,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 105,
-      "elapsedMs": 1590,
+      "elapsedMs": 1044,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -2032,7 +2032,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order cd8f136a totals ₹286. You can track it in Orders.",
+          "response": "Order placed. Your simulated order b7cfcfc5 totals ₹286. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -2082,7 +2082,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 754,
+      "elapsedMs": 506,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -2132,7 +2132,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 358,
-      "elapsedMs": 643,
+      "elapsedMs": 422,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -2185,7 +2185,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 842,
+      "elapsedMs": 562,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -2238,7 +2238,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 22,
-      "elapsedMs": 1416,
+      "elapsedMs": 1046,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -2329,7 +2329,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 3bffa73e totals ₹100. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 872372d2 totals ₹100. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -2380,7 +2380,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 138,
-      "elapsedMs": 830,
+      "elapsedMs": 552,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -2447,7 +2447,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 3f0b8159 totals ₹286. You can track it in Orders.",
+          "response": "Order placed. Your simulated order cda6f8d2 totals ₹286. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -2494,7 +2494,7 @@
       "fixtureMismatch": "No open match for chicken biryani in Pune",
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 677,
+      "elapsedMs": 475,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -2547,7 +2547,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 111,
-      "elapsedMs": 1557,
+      "elapsedMs": 987,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -2638,7 +2638,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 7c5ac679 totals ₹341. You can track it in Orders.",
+          "response": "Order placed. Your simulated order bcba624e totals ₹341. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -2688,7 +2688,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 787,
+      "elapsedMs": 550,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -2738,7 +2738,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 267,
-      "elapsedMs": 608,
+      "elapsedMs": 455,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -2791,7 +2791,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 825,
+      "elapsedMs": 562,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -2844,7 +2844,7 @@
       "fixtureMismatch": "No open match for Desserts in Hyderabad",
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 781,
+      "elapsedMs": 603,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -2898,7 +2898,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 202,
-      "elapsedMs": 809,
+      "elapsedMs": 613,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -2965,7 +2965,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 53c1f0c7 totals ₹286. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 912e08fc totals ₹286. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -3012,7 +3012,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 13,
-      "elapsedMs": 730,
+      "elapsedMs": 487,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -3079,7 +3079,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order c373df37 totals ₹456. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 979681de totals ₹456. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -3129,7 +3129,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 133,
-      "elapsedMs": 1586,
+      "elapsedMs": 1003,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -3220,7 +3220,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order d67b2af3 totals ₹341. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 6790f989 totals ₹341. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -3270,7 +3270,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 738,
+      "elapsedMs": 518,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -3320,7 +3320,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 315,
-      "elapsedMs": 636,
+      "elapsedMs": 466,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -3373,7 +3373,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 832,
+      "elapsedMs": 576,
       "calls": 1,
       "costUsd": 0,
       "followups": [],

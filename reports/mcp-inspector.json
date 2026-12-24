@@ -13,5 +13,6 @@
     "track_order",
     "cancel_order"
   ],
-  "scope": "loopback production build"
+  "scope": "loopback Docker production build",
+  "sourceCommit": "52a4dff9b81ffd060dbc7b4897481b6f257e4691"
 }

@@ -92,12 +92,12 @@ The eval runner reads all 40 official cases by default, creates separate profile
 
 ## Local verification results
 
-The production build passed 37 PostgreSQL and HTTP integration tests, six Playwright checks across desktop and mobile, and the independent MCP Inspector sequence covering all eight tools. These checks ran against local instances. The host and model used for submission still need their own incognito and HTTPS MCP smoke checks.
+The production build passed 37 PostgreSQL and HTTP integration tests, six Playwright checks across desktop and mobile, and the independent MCP Inspector sequence covering all eight tools. A local container also started from migrations and the organizer seed and passed the checkout smoke test. These checks ran against local instances. The host and model used for submission still need their own incognito and HTTPS MCP smoke checks.
 
 | Mode | Fulfilled | Violations | Mean tools | Mean latency | p95 latency | Total model API fees |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Ollama Qwen3 1.7B | 34/40 (85%) | 0 | 2.675 | 926.0 ms | 1586 ms | USD 0.00 |
-| Deterministic rules | 34/40 (85%) | 0 | 2.675 | 28.5 ms | 51 ms | USD 0.00 |
+| Ollama Qwen3 1.7B | 34/40 (85%) | 0 | 2.675 | 638.8 ms | 1044 ms | USD 0.00 |
+| Deterministic rules | 34/40 (85%) | 0 | 2.675 | 14.5 ms | 26 ms | USD 0.00 |
 
 The six unfulfilled cases are 5, 6, 15, 20, 29 and 34. The preflight found unavailable exact dish, restaurant, or price matches in the provided data. These stay in the denominator. The separate software tests exercise the intended high-spend and catalog safety paths. Local model API fees exclude hardware and electricity.
 
