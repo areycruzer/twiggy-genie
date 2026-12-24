@@ -1,0 +1,135 @@
+.app { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.app header { border-bottom: 1px solid var(--line); background: var(--sheet); padding: 16px clamp(16px, 3vw, 52px); }
+.app .mobile { display: none; }
+.room { display: grid; grid-template-columns: minmax(0, 1fr) clamp(320px, 30vw, 440px); min-height: 0; }
+.chat { min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.context {
+  display: flex;
+  gap: 4px 14px;
+  padding: 16px 20px 8px;
+  justify-content: center;
+  color: var(--subtle);
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.context .small-city { display: none; }
+.context span:nth-child(n+3)::before { content: '·'; padding-right: 14px; }
+.rail, .transcript { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.rail { background: var(--sheet); border-left: 1px solid var(--line); padding: 32px clamp(20px, 2vw, 32px); }
+.rail h2 { display: flex; align-items: center; gap: 10px; }
+.rail h2 svg { color: var(--accent); }
+.transcript:focus-visible { outline-offset: -4px; }
+.thread, .composer { width: min(710px, 100% - 48px); margin-inline: auto; }
+.thread { padding-block: 18px; min-height: 100%; display: flex; flex-direction: column; }
+.thread > .error { margin-block: 16px; }
+.starters { margin-block: auto; text-align: center; }
+.starters img { width: min(42%, 200px, 23dvh); }
+.starters h1 { font-size: clamp(34px, 3.3vw, 48px); text-wrap: balance; }
+.starters p { margin: 12px auto 24px; max-width: 420px; color: var(--subtle); }
+.examples { display: grid; margin: auto; width: min(100%, 390px); }
+.examples button {
+  justify-content: space-between;
+  border-radius: 0;
+  min-height: 48px;
+  text-align: start;
+  font-weight: 520;
+  font-size: 15px;
+  padding: 6px 8px;
+}
+.examples button + button { border-top-color: var(--line); }
+.examples svg { color: var(--accent); }
+.user, .reply p { white-space: pre-line; overflow-wrap: anywhere; }
+.thread .user {
+  background: var(--soft);
+  width: fit-content;
+  max-width: 85%;
+  margin: 12px 0 24px auto;
+  padding: 12px 18px;
+  border-radius: 18px 18px 4px 18px;
+}
+.reply { margin-block: 16px 26px; }
+.reply > strong { display: flex; gap: 8px; align-items: center; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+.reply p { line-height: 1.65; }
+.reply .tools { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 10px; }
+.tools li { display: flex; align-items: center; gap: 5px; color: var(--subtle); font-size: 13px; }
+.tools svg { width: 15px; height: 15px; color: var(--positive); }
+.spin { animation: turn 1.4s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.composer { padding-block: 12px max(16px, env(safe-area-inset-bottom)); }
+.composer form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--edge);
+  background: var(--sheet);
+  border-radius: 20px;
+}
+.composer form:focus-within { outline: 2px solid var(--focus); outline-offset: 1px; }
+.composer textarea {
+  padding: 4px;
+  resize: none;
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+.composer small { text-align: center; display: block; margin-top: 10px; font-size: 13px; }
+.composer .icon { width: 44px; height: 44px; min-height: 44px; }
+.empty-cart { color: var(--subtle); text-align: center; padding-block: 52px; }
+.empty-cart p { font-weight: 650; margin-top: 12px; color: var(--ink); }
+.basket { display: grid; margin: 20px 0 28px; }
+.cart-item { padding-block: 18px; border-bottom: 1px solid var(--line); }
+.cart-item > div, .stepper, .eta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.cart-item > div + div { margin-top: 8px; }
+.cart-item strong { font-weight: 560; }
+.stepper { background: var(--soft); border-radius: 12px; font-size: 14px; gap: 2px; }
+.stepper .icon:hover:enabled { background: var(--line); }
+.totals { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 18px 0 8px; }
+.totals :nth-child(even) { text-align: right; }
+.totals strong { font-size: 18px; margin-top: 6px; }
+.basket .eta { font-size: 14px; color: var(--subtle); justify-content: flex-start; margin-bottom: 16px; }
+.approval {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  padding: clamp(16px, 3vw, 24px);
+  border-radius: 20px;
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+.approval .total { padding-top: 12px; border-top: 1px solid var(--line); }
+.approval .actions { margin-top: 6px; gap: 8px; }
+.approval .actions button { flex: auto; }
+.orders { padding-top: 24px; border-top: 1px solid var(--line); }
+.orders article { margin-top: 20px; padding-bottom: 20px; }
+.orders article + article { border-top: 1px solid var(--line); padding-top: 20px; }
+.orders .status { color: var(--positive); font-weight: 650; margin-top: 8px; }
+.orders .status::first-letter, .capitalize::first-letter { text-transform: uppercase; }
+.orders summary { padding: 10px 0; text-decoration: underline; text-underline-offset: 3px; }
+.orders details p { margin: 0 0 12px; }
+.orders details .spread { font-size: 14px; color: var(--subtle); margin-bottom: 4px; }
+.orders .danger { margin-top: 4px; padding-inline: 0; }
+@media (max-width: 840px) {
+  .room { grid-template-columns: 100%; }
+  .rail, .wide { display: none; }
+  .app .mobile { display: inline-flex; }
+  .app nav .outline { min-width: 44px; }
+  .app header { padding-block: 12px; }
+  .thread, .composer { width: calc(100% - 32px); }
+  .thread { padding-block: 12px; }
+  .context { font-size: 13px; padding-block: 10px; }
+  .starters img { max-height: 18dvh; object-fit: contain; }
+  .starters p { margin-bottom: 14px; }
+  .composer { padding-top: 8px; }
+}
+@media (max-width: 540px) {
+  .app nav .location-link { display: none; }
+  .context .small-city { display: inline; }
+  .context .small-city + span::before { content: "·"; }
+  .app .context { gap: 4px 10px; }
+  .app .context span + span::before { padding-right: 10px; }
+  .composer textarea { padding: 0; }
+  .composer form { gap: 8px; }
+}
