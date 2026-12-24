@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.data/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+.DS_Store
+
+.omo/

@@ -1,0 +1,49 @@
+{
+  "name": "twiggy-genie",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env server/main.ts",
+    "dev:web": "vite",
+    "build": "tsc -p tsconfig.server.json && vite build",
+    "start": "node --env-file-if-exists=.env build/server/main.js",
+    "db:migrate": "tsx --env-file-if-exists=.env scripts/migrate.ts",
+    "db:seed": "tsx --env-file-if-exists=.env scripts/seed.ts",
+    "check": "tsc --noEmit",
+    "test": "npm run test:integration",
+    "test:integration": "tsx --test tests/integration.test.ts",
+    "test:e2e": "playwright test --config tests/playwright.config.ts",
+    "smoke:mcp": "tsx tests/smoke.ts",
+    "eval": "tsx tests/eval.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/mcp": "1.0.110",
+    "@ai-sdk/openai-compatible": "2.0.96",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/fraunces": "5.3.2",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "ai": "6.0.353",
+    "express": "5.3.0",
+    "lucide-react": "1.96.0",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.8",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}
