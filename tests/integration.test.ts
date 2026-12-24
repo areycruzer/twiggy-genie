@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { z } from 'zod'
 import pg from 'pg'
-import { appUrl, cartSchema, chat, defaultProfile, freshToken, orderSchema, readState, type Profile } from './http.js'
+import { appUrl, cartSchema, chat, defaultProfile, freshToken, orderSchema, readState, request, type Profile } from './http.js'
 import { openMcp } from './mcp.js'
 
 async function account(options: Partial<Profile> = {}) {
@@ -354,6 +354,81 @@ test('typed yes requires the exact visible preview after a quantity edit', async
   assert.deepEqual(accepted.orders[0]?.cart.items, edited.cart.items)
   assert.deepEqual(accepted.cart.items, [])
 })
+
+test('Genie remembers and previews the displayed option selected by number', async () => {
+  const token = await freshToken()
+  const options = await chat(token, { text: 'Recommend South Indian under ₹300' })
+  const second = /^2\. (.+?) from /m.exec(options.text)?.[1]
+  assert(second, 'Genie should display a numbered second option')
+  assert.equal(options.cart.items.length, 0)
+  const ambiguous = await chat(token, { text: 'Add it' })
+  assert.match(ambiguous.text, /which option/i)
+  assert.equal(ambiguous.cart.items.length, 0)
+  const chosen = await chat(token, { text: 'Add the second one' })
+  assert(chosen.pending)
+  assert.deepEqual(chosen.tools.filter(tool => tool.ok).map(tool => tool.name),
+    ['search_restaurants', 'add_to_cart', 'preview_order'])
+  const cart = z.object({ items: z.array(z.object({ name: z.string() })) })
+    .parse(await (await request('/api/cart', token)).json())
+  assert.equal(cart.items[0]?.name, second)
+  assert.equal(chosen.orders.length, 0)
+})
+
+test('an unavailable exact request offers in-budget alternatives without adding them', async () => {
+  const token = await freshToken()
+  const reply = await chat(token, { text: 'Order lemon rice from Unknown Cafe, under ₹300' })
+  assert.match(reply.text, /couldn’t find an exact match/i)
+  assert.match(reply.text, /^1\. .+ from /m)
+  assert.equal(reply.cart.items.length, 0)
+  assert.equal(reply.pending, null)
+  const selection = await chat(token, { text: 'Option 1' })
+  assert(selection.pending)
+  assert(selection.cart.totalPaise > 0 && selection.cart.totalPaise < 30_000)
+  assert.equal(selection.orders.length, 0)
+})
+
+test('a broad dish name with distinct matches leaves the selection to the user', async () => {
+  const reply = await chat(await freshToken(), { text: 'I want rice' })
+  assert.match(reply.text, /which option/i)
+  assert.equal(reply.cart.items.length, 0)
+  assert.equal(reply.pending, null)
+})
+
+test('Genie only reoffers delivered favorites owned by the user and obeys current preferences',
+  { skip: !process.env.TEST_DATABASE_URL }, async () => {
+    const db = new pg.Client({ connectionString: process.env.TEST_DATABASE_URL, connectionTimeoutMillis: 5000 })
+    await db.connect()
+    try {
+      await using user = await account({ diet: 'nonveg' })
+      const { confirmationId } = await preview(user, 'D0002')
+      const { orderId } = orderSchema.parse(await user.call('place_order', { confirmationId }))
+      const before = await chat(user.token, { text: 'My usual' })
+      assert.match(before.text, /don’t have a delivered order/i)
+      const updated = await db.query("UPDATE orders SET created_at = now() - stage_seconds * interval '5 seconds' WHERE id = $1", [orderId])
+      assert.equal(updated.rowCount, 1)
+      const usual = await chat(user.token, { text: 'Order my usual' })
+      assert.match(usual.text, /you’ve ordered/i)
+      assert.equal(usual.cart.items[0]?.id, 'D0002')
+      assert.equal(usual.orders.length, 1)
+      assert(usual.pending, 'Ordering a favorite requires new approval')
+      const stranger = await chat(await freshToken({ ...defaultProfile, diet: 'nonveg' }), { text: 'My usual' })
+      assert.match(stranger.text, /don’t have a delivered order/i)
+      assert.equal(stranger.cart.items.length, 0)
+      const stricter = await fetch(new URL('/api/profile', appUrl), {
+        method: 'PATCH',
+        headers: { Authorization: 'Bearer ' + user.token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ diet: 'veg' }),
+        signal: AbortSignal.timeout(10_000),
+      })
+      assert.equal(stricter.status, 200)
+      const rejected = await chat(user.token, { text: 'My usual' })
+      assert.match(rejected.text, /meets your current preferences/i)
+      assert.equal(rejected.pending, null)
+      assert.equal(rejected.orders.length, 1)
+    } finally {
+      await db.end()
+    }
+  })
 
 test('cancellation rejects an unknown prefix and targets the displayed order, even when older', async () => {
   const token = await freshToken()

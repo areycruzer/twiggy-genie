@@ -6,6 +6,7 @@ import { pool } from './server/db.js';
 import { errorHandler, rateLimit, verifyOrigin } from './server/http.js';
 import { mcp } from './server/mcp.js';
 import { modelMode } from './server/model.js';
+import { streamOrders } from './server/order-stream.js';
 
 const app = express();
 app.disable('x-powered-by');
@@ -64,6 +65,7 @@ commerce.get('/orders', async (req, res) => {
   const { userId } = await verifyIdentity(req, 'web');
   res.json({ orders: await listOrders(userId) });
 });
+commerce.get('/orders/stream', rateLimit(120), streamOrders);
 commerce.get('/orders/:id', async (req, res) => {
   const { userId } = await verifyIdentity(req, 'web');
   res.json(await execute(userId, 'track_order', { orderId: req.params.id }));

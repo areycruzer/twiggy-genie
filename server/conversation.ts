@@ -9,7 +9,11 @@ const pendingSchema = z.object({
   confirmationId: z.string().uuid(), totalPaise: z.number().int(), expiresAt: z.string().datetime(),
   stage: z.enum(['initial', 'high-spend']), secondRequired: z.boolean(),
 });
-const searchContext = z.object({ filters: definitions.search_restaurants.inputSchema, dishId: z.string() });
+const searchContext = z.object({
+  filters: definitions.search_restaurants.inputSchema,
+  dishId: z.string(),
+  optionIds: z.array(z.string()).min(1).max(3).optional(),
+});
 type Store = { pending: unknown; previous_query: unknown };
 type Message = { readonly role: 'user' | 'assistant'; readonly text: string };
 

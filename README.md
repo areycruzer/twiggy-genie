@@ -8,6 +8,19 @@ Twiggy Genie is a simulated food-ordering assistant for India AI Open Round 2, A
 
 For a quick walkthrough, set the budget to ₹800 and try **Order something spicy under ₹300**. Review the cart, approve from the preview, and open Orders. Try a quantity change before approval to see that the cart needs a new preview. A fresh-conversation request such as “Make it two” asks which dish first.
 
+## Round 2 review guide
+
+| Area | What to try |
+| --- | --- |
+| M1 · Profiles and isolation (10) | Start two fresh demo accounts. Set city, diet, allergens, budget and a demo address in Preferences. Each account gets its own cart, history and orders. |
+| M2 · Commerce (15) | Ask for a dish under a price and delivery limit. The [MCP search contract](server/commerce/schemas.ts) also accepts cuisine, rating and dietary filters. Menus include open status. Checkout validates it again. |
+| M3 · Remote MCP (20) | Use the public evaluator token flow below. An independent MCP client can discover all eight typed tools, preview a cart and place a simulated order after explicit approval. |
+| M4 · Genie (20) | Ask “I want rice” and then “Add the second one.” Genie remembers the shown choices. “Make it two” on a populated cart replaces the preview. The chat shows each MCP tool as it runs. |
+| M5 · Guardrails (15) | Enable a peanut restriction and try an excluded dish. To exercise the extra approval, set the budget to ₹4,000 and ask for ten Chilli Paneer in Bengaluru on a fresh vegetarian account. The first click asks for the amount again. |
+| M6 · Evaluation (10) | Read the [hosted Groq report](reports/eval-live-vercel-groq.json) for case-by-case tool traces, strict fulfillment, policy checks and provider usage. Reproduce it using the commands below. |
+| Engineering (10) | See the [architecture diagram and checkout design](ARCHITECTURE.md), [deployment runbook](DEPLOYMENT.md) and [integration tests](tests/integration.test.ts). |
+| Bonus · Tracking and memory | Order updates arrive while Orders is open. When an order reaches Delivered, ask “My usual.” A reorder gets a new preview and checks current restrictions and prices. |
+
 ## Local setup
 
 Use Node 22.13+ (Node 24 recommended), npm, PostgreSQL 17, and `unzip`. Docker Compose can start Postgres, or set `DATABASE_URL` for a local instance.
@@ -71,7 +84,7 @@ npx @modelcontextprotocol/inspector@2.20.0 --cli "$APP_URL/mcp" \
   --header "Authorization: Bearer $TWIGGY_EVAL_TOKEN"
 ```
 
-Retail units in tool filters are rupees. Output amounts use paise. Typical tool errors include `ALLERGEN_BLOCKED`, `DIET_BLOCKED`, `RESTAURANT_CLOSED`, `CONFIRMATION_EXPIRED`, and `CART_CHANGED`. The REST routes include `GET /api/restaurants`, `GET /api/restaurants/:id/menu`, `GET|POST /api/cart`, `POST /api/checkout/preview`, `POST /api/checkout/place`, and `GET /api/orders`.
+Retail units in tool filters are rupees. Output amounts use paise. Typical tool errors include `ALLERGEN_BLOCKED`, `DIET_BLOCKED`, `RESTAURANT_CLOSED`, `CONFIRMATION_EXPIRED`, and `CART_CHANGED`. The REST routes include `GET /api/restaurants`, `GET /api/restaurants/:id/menu`, `GET|POST /api/cart`, `POST /api/checkout/preview`, `POST /api/checkout/place`, and `GET /api/orders`. The browser receives authenticated order updates from `GET /api/orders/stream` and falls back to `GET /api/orders` when the event stream is interrupted.
 
 ## Verification
 
@@ -99,7 +112,7 @@ The production build passed 37 PostgreSQL and HTTP integration tests, six Playwr
 | Ollama Qwen3 1.7B | 34/40 (85%) | 0 | 2.675 | 638.8 ms | 1044 ms | USD 0.00 |
 | Deterministic rules | 34/40 (85%) | 0 | 2.675 | 14.5 ms | 26 ms | USD 0.00 |
 
-The six unfulfilled cases are 5, 6, 15, 20, 29 and 34. The preflight found unavailable exact dish, restaurant, or price matches in the provided data. These stay in the denominator. The separate software tests exercise the intended high-spend and catalog safety paths. Local model API fees exclude hardware and electricity.
+The six unfulfilled cases are 5, 6, 15, 20, 29 and 34. The preflight found unavailable exact dish, restaurant, or price matches in the provided data. These stay in the denominator. Genie can offer other dishes within the unchanged safety and price constraints and awaits a separate choice to add one. The separate software tests exercise the intended high-spend and catalog safety paths. Local model API fees exclude hardware and electricity.
 
 - [Model eval results](reports/eval-model.json)
 - [Rules eval results](reports/eval-rules.json)

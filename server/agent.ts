@@ -5,6 +5,8 @@ import { explicitBudgetUpdate, readIntent } from './intent.js';
 import { editProfile } from './profile.js';
 import type { Profile } from './profile.js';
 import { HttpError } from './http.js';
+import { favoriteDishes } from './order-memory.js';
+import { tighten } from './commerce/policy.js';
 
 export type Pending = {
   readonly confirmationId: string;
@@ -13,7 +15,7 @@ export type Pending = {
   readonly stage: 'initial' | 'high-spend';
   readonly secondRequired: boolean;
 };
-export type SearchContext = { readonly filters: Search; readonly dishId: string };
+export type SearchContext = { readonly filters: Search; readonly dishId: string; readonly optionIds?: string[] };
 export type Outcome = {
   readonly text: string;
   readonly pending: Pending | null;
@@ -66,6 +68,40 @@ function showDish(dish: Dish) {
   return `${dish.name} from ${dish.restaurantName} · ${money(dish.pricePaise)} · about ${dish.etaMinutes} min`;
 }
 
+function baseName(name: string) {
+  return name.toLowerCase().replace(/\s*\([^)]*\)\s*$/, '').trim();
+}
+
+function showOptions(intro: string, filters: Search, dishes: readonly [Dish, ...Dish[]]): Outcome {
+  const options = dishes.slice(0, 3);
+  return {
+    text: `${intro}\n\n${options.map((dish, index) => `${index + 1}. ${showDish(dish)}`).join('\n')}\n\nWhich option would you like me to add?`,
+    pending: null, previous: { filters, dishId: dishes[0].id, optionIds: options.map(dish => dish.id) },
+  };
+}
+
+function optionSelection(text: string) {
+  const reference = /^(?:please\s+)?(?:(?:add|order|get|take|i['’]ll take)\s+)?(?:(?:the\s+)?(first|second|third)(?:\s+(?:one|option))?|(?:option|number)\s+(\d{1,2})|(it|that))(?:\s+please)?[.! ]*$/i.exec(text.trim());
+  if (!reference) return null;
+  if (reference[3]) return { index: undefined };
+  const ordinal = ['first', 'second', 'third'].indexOf(reference[1]?.toLowerCase() ?? '');
+  return { index: ordinal >= 0 ? ordinal : Number(reference[2]) - 1 };
+}
+
+async function selectOption(turn: Turn, selection: { readonly index: number | undefined }, edit?: Search): Promise<Outcome> {
+  const { previous } = turn;
+  if (!previous) return { text: 'Which dish would you like me to find?', pending: null };
+  const options = previous.optionIds ?? [previous.dishId];
+  const choice = selection.index === undefined && options.length !== 1 ? undefined : options[selection.index ?? 0];
+  if (!choice) return { text: `Which option should I add? Choose a number from 1 to ${options.length}.`, pending: null };
+  const filters = edit ? { ...previous.filters, ...tighten(previous.filters, edit), quantity: edit.quantity } : previous.filters;
+  const { dishes } = await turn.call('search_restaurants', { ...filters, query: choice, dishOnly: true, limit: 1 });
+  if (!dishes.some(dish => dish.id === choice)) {
+    return { text: 'That option is no longer available within your constraints. What else should I look for?', pending: null, previous: null };
+  }
+  return addDish(turn, choice, filters, filters.quantity ?? 1);
+}
+
 function isEditSelection(text: string, items: Cart['items']) {
   const normalized = text.toLowerCase();
   const named = /\b(?:remove|swap|replace)\s+(.+?)(?:\s+(?:from|for|with)\b|$)/.exec(normalized)?.[1];
@@ -88,7 +124,7 @@ async function cartEdit(turn: Turn, intent: ReturnType<typeof readIntent>): Prom
   const item = isEditSelection(turn.text, cart.items);
   if (!item) {
     if (cart.items.length === 0 && turn.previous && intent.quantity && /\bmake (?:it|that)\b/i.test(turn.text)) {
-      return addDish(turn, turn.previous.dishId, turn.previous.filters, intent.quantity);
+      return selectOption(turn, { index: undefined }, intent.filters);
     }
     return { text: 'Which dish should I change in your cart?', pending: null, cart };
   }
@@ -128,6 +164,24 @@ async function addDish(turn: Turn, dishId: string, filters: Search, quantity: nu
   return { ...await preview(turn.call, 'I added the dish to your cart.'), previous: { filters, dishId } };
 }
 
+async function suggestUsual(turn: Turn, intent: ReturnType<typeof readIntent>): Promise<Outcome> {
+  const favorites = await favoriteDishes(turn.userId);
+  for (const id of favorites.slice(0, 5)) {
+    const filters = { ...intent.filters, query: id, dishOnly: true, limit: 1 };
+    const { dishes } = await turn.call('search_restaurants', filters);
+    const dish = dishes.find(candidate => candidate.id === id);
+    if (!dish) continue;
+    const reason = `You’ve ordered ${showDish(dish)} before.`;
+    if (/^(?:please\s+)?(?:order|reorder|repeat|add|get me)\b/i.test(turn.text)) {
+      const added = await addDish(turn, dish.id, filters, intent.quantity ?? 1);
+      return { ...added, text: `${reason}\n\n${added.text}` };
+    }
+    return { text: `${reason}\n\nWould you like me to add it?`, pending: null, previous: { filters, dishId: dish.id } };
+  }
+  const message = favorites.length ? 'I couldn’t find a recent favorite that meets your current preferences.' : 'I don’t have a delivered order to suggest yet.';
+  return { text: `${message} What dish would you like me to look for?`, pending: null, previous: null };
+}
+
 export async function runTurn(turn: Turn): Promise<Outcome> {
   const newBudget = explicitBudgetUpdate(turn.text);
   if (newBudget !== undefined) {
@@ -147,10 +201,12 @@ export async function runTurn(turn: Turn): Promise<Outcome> {
     const order = await turn.call(intent.wantsCancel ? 'cancel_order' : 'track_order', { orderId: turn.latestOrderId });
     return { text: `Your order is ${order.status.toLowerCase().replaceAll('_', ' ')}.`, pending: null, order };
   }
-  if (intent.isEdit) return cartEdit(turn, intent);
-  if (turn.previous && /^(?:add|order|get)\s+(?:it|that|the first(?: one)?)(?:\s+please)?[.!]*$/i.test(turn.text.trim())) {
-    return addDish(turn, turn.previous.dishId, turn.previous.filters, turn.previous.filters.quantity ?? 1);
+  if (/^(?:please\s+)?(?:(?:order|reorder|repeat|add|get me|show me|suggest|recommend|what['’]s)\s+)?my usual\b|^what do i usually order\b/i.test(turn.text.trim())) {
+    return suggestUsual(turn, intent);
   }
+  if (intent.isEdit) return cartEdit(turn, intent);
+  const selection = optionSelection(turn.text);
+  if (selection) return selectOption(turn, selection);
   if (intent.isVague) return { text: 'What are you in the mood for: something spicy, a particular dish, or a cuisine?', pending: null };
   if (turn.previousUserText && !intent.hasSpecific && /^(?:in|from|at)\s+/i.test(turn.text)) {
     intent = readIntent(`${turn.previousUserText} ${turn.text}`);
@@ -166,15 +222,21 @@ export async function runTurn(turn: Turn): Promise<Outcome> {
     return { text: turn.hints?.action === 'clarify' && turn.hints.question.endsWith('?') ? turn.hints.question : 'What dish or cuisine would you like me to look for?', pending: null };
   }
   const { dishes } = await turn.call('search_restaurants', filters);
-  const first = dishes[0];
+  const [first, ...rest] = dishes;
   if (!first) {
     const cap = money(Math.round(Math.min(turn.profile.budget, filters.maxTotal ?? Infinity) * 100));
-    return { text: `I couldn’t find a matching dish in ${turn.profile.city} within ${cap} that meets your request, diet and allergy restrictions. Would you like to try a different dish?`, pending: null, previous: null };
+    const missing = `I couldn’t find an exact match in ${turn.profile.city} within ${cap} that meets your request, diet and allergy restrictions.`;
+    if (filters.query || filters.restaurantName) {
+      const alternatives = { ...filters, query: undefined, dishOnly: undefined, restaurantName: undefined, limit: 3 };
+      const [candidate, ...others] = (await turn.call('search_restaurants', alternatives)).dishes;
+      if (candidate) return showOptions(`${missing} Here are other dishes that fit your remaining constraints.`, alternatives, [candidate, ...others]);
+    }
+    return { text: `${missing} Would you like to try a different dish or update your budget?`, pending: null, previous: null };
   }
-  const order = intent.wantsOrder || Boolean(turn.hints?.action === 'order' && !/\b(?:find|show|recommend|suggest)\b/i.test(turn.text));
-  if (order) return addDish(turn, first.id, filters, intent.quantity ?? 1);
-  return {
-    text: `Here are some options that fit your request.\n\n${dishes.slice(0, 3).map(showDish).join('\n')}\n\nTell me which one to add.`,
-    pending: null, previous: { filters, dishId: first.id },
-  };
+  const browse = /^(?:please\s+)?(?:find|show|recommend|suggest)\b/i.test(turn.text);
+  const order = !browse && (intent.wantsOrder || turn.hints?.action === 'order');
+  const exact = filters.query && dishes.find(dish => baseName(dish.name) === baseName(filters.query ?? '') || dish.id.toLowerCase() === filters.query?.toLowerCase());
+  const ambiguous = filters.query && rest.some(dish => baseName(dish.name) !== baseName(first.name));
+  if (order && (exact || !ambiguous)) return addDish(turn, exact ? exact.id : first.id, filters, intent.quantity ?? 1);
+  return showOptions('Here are some options that fit your request.', filters, [first, ...rest]);
 }

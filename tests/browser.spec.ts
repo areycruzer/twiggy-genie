@@ -102,3 +102,48 @@ test('an expired preview needs a fresh review before checkout', async ({ page },
   const orders = await page.request.get('/api/orders')
   expect(await orders.json()).toEqual({ orders: [] })
 })
+
+for (const delivery of ['push', 'fallback'] as const) {
+  test(`order tracking reflects an external cancellation via ${delivery}`, async ({ page, request }, info) => {
+    const streamPath = '/api/orders/stream'
+    const account = page.request
+    expect((await account.post('/api/auth/demo', { data: {} })).ok()).toBe(true)
+    expect((await account.post('/api/cart', { data: { dishId: 'D0001' } })).ok()).toBe(true)
+    const quote = await account.post('/api/checkout/preview', { data: {} })
+    expect(quote.ok()).toBe(true)
+    const { confirmationId } = await quote.json()
+    const placement = await account.post('/api/checkout/place', { data: { confirmationId } })
+    expect(placement.ok()).toBe(true)
+    const { orderId } = await placement.json()
+
+    if (delivery === 'push') {
+      // A separate browser context must see an empty, immediately closed stream.
+      expect((await request.get(streamPath)).status()).toBe(401)
+      expect((await request.post('/api/auth/demo', { data: {} })).ok()).toBe(true)
+      const other = await request.get(streamPath, { timeout: 10_000 })
+      expect(other.headers()['content-type']).toContain('text/event-stream')
+      const payload = (await other.text()).trim().replace(/^data:\s*/, '')
+      expect(JSON.parse(payload)).toEqual({ orders: [] })
+    }
+
+    let reads = 0
+    page.on('request', req => {
+      if (new URL(req.url()).pathname === '/api/orders') reads++
+    })
+    if (delivery === 'fallback') await page.route('**' + streamPath, route => route.abort())
+    const connected = delivery === 'push'
+      ? page.waitForResponse(res => res.url().endsWith(streamPath) && res.status() === 200)
+      : page.waitForEvent('requestfailed', req => req.url().endsWith(streamPath))
+    await page.goto('/')
+    await connected
+    if (info.project.name === 'mobile') await page.getByRole('button', { name: /Cart,/ }).click()
+    const status = page.locator('article:visible .status').first()
+    await expect(status).toHaveText(/placed|accepted/i)
+    const initialReads = reads
+    expect((await account.post('/api/orders/' + orderId + '/cancel', { data: {} })).ok()).toBe(true)
+    await expect(status).toHaveText(/cancelled/i)
+    if (delivery === 'push') expect(reads).toBe(initialReads)
+    else expect(reads).toBeGreaterThan(initialReads)
+    await capture(page, info, 'tracking-' + delivery)
+  })
+}

@@ -65,7 +65,32 @@ export function Room({ session: { mode, profile }, update }: Props) {
   useEffect(() => {
     if (!tracking || busy) return
     let stopped = false
+    let stream: EventSource | undefined
     let next: ReturnType<typeof setTimeout>
+    function fallback() {
+      stream?.close()
+      clearTimeout(next)
+      if (!stopped) next = setTimeout(() => void poll(), 5_000)
+    }
+    function connect() {
+      if (typeof EventSource === 'undefined') return fallback()
+      const source = new EventSource('/api/orders/stream')
+      stream = source
+      function watch() {
+        clearTimeout(next)
+        next = setTimeout(fallback, 15_000)
+      }
+      watch()
+      source.addEventListener('heartbeat', watch)
+      source.onmessage = event => {
+        if (stopped) return
+        const fresh: { orders: Order[] } = JSON.parse(event.data)
+        setOrders(fresh.orders)
+        setStatusError('')
+        watch()
+      }
+      source.onerror = fallback
+    }
     async function poll() {
       try {
         const fresh = await api<{ orders: Order[] }>('/orders')
@@ -76,11 +101,11 @@ export function Room({ session: { mode, profile }, update }: Props) {
       } catch (reason) {
         if (!stopped) setStatusError('Tracking paused. Retrying… ' + messageOf(reason))
       } finally {
-        if (!stopped) next = setTimeout(() => void poll(), 5_000)
+        if (!stopped) connect()
       }
     }
-    next = setTimeout(() => void poll(), 5_000)
-    return () => { stopped = true; clearTimeout(next) }
+    connect()
+    return () => { stopped = true; stream?.close(); clearTimeout(next) }
   }, [tracking, busy])
 
   function scrollToBottom() {
