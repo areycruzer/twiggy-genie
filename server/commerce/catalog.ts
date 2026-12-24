@@ -79,9 +79,11 @@ function matches(entry: Entry, search: Search) {
   const { restaurant, dish } = entry;
   if (search.cuisine && keywords(restaurant.cuisine) !== keywords(search.cuisine)) return false;
   if (search.city && keywords(search.city) !== keywords(restaurant.city)) return false;
+  if (search.restaurantName && keywords(restaurant.name) !== keywords(search.restaurantName)) return false;
   if (search.query) {
     const terms = keywords(search.query);
-    const labels = [dish.name, restaurant.name, restaurant.cuisine, restaurant.id, dish.id];
+    const labels = search.dishOnly ? [dish.name, dish.id] :
+      [dish.name, restaurant.name, restaurant.cuisine, restaurant.id, dish.id];
     if (!terms || !labels.some(label => keywords(label).includes(terms))) return false;
   }
   return restaurant.rating >= (search.minRating ?? 0) &&

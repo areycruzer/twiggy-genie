@@ -28,6 +28,8 @@ const search = restrictions.extend({
   city: text.optional(),
   cuisine: text.optional(),
   query: text.optional(),
+  dishOnly: z.boolean().optional().describe('Match query against the dish name or ID only.'),
+  restaurantName: text.optional().describe('Exact restaurant name, independent of the dish query.'),
   vegOnly: z.boolean().optional(),
   maxPrice: money.optional().describe('Maximum unit price in rupees.'),
   minRating: z.number().min(0).max(5).optional().describe('Minimum restaurant rating.'),

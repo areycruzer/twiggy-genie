@@ -101,7 +101,8 @@ export function Room({ session: { mode, profile }, update }: Props) {
       }
       setPending(null)
       publish()
-      await streamChat(input, event => {
+      const request = 'text' in input && pending ? { ...input, visibleConfirmationId: pending.confirmationId } : input
+      await streamChat(request, event => {
         switch (event.type) {
           case 'text':
             text += event.text

@@ -53,7 +53,19 @@ export async function releaseTurn(userId: string, turnId: string) {
 }
 
 export async function latestOrder(userId: string, text: string) {
-  const suppliedId = /\b[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}\b/i.exec(text)?.[0];
-  if (suppliedId) return suppliedId;
+  if (!/\b(?:order|track|status)\b/i.test(text)) return null;
+  const reference = /\b[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}\b/i.exec(text)?.[0]
+    ?? /\b(?:order|id|track)\s+#?([\da-f]{8})\b/i.exec(text)?.[1]
+    ?? /#([\da-f]{8})\b/i.exec(text)?.[1];
+  if (reference) {
+    const { rows } = await pool.query<{ id: string }>(
+      'SELECT id FROM orders WHERE user_id=$1 AND id::text LIKE $2 LIMIT 2', [userId, reference.toLowerCase() + '%'],
+    );
+    return rows.length === 1 ? rows[0]?.id ?? null : null;
+  }
+  const cancel = /^\s*(?:please\s+)?cancel\b/i.test(text);
+  const unqualified = /^\s*(?:please\s+)?cancel\s+(?:(?:my|the|that|latest|last)\s+)*order(?:\s+please)?[.! ]*$/i.test(text);
+  if (cancel && !unqualified) return null;
+  if (/\border\s+#?\d+/i.test(text)) return null;
   return (await pool.query<{ id: string }>('SELECT id FROM orders WHERE user_id=$1 ORDER BY created_at DESC LIMIT 1', [userId])).rows[0]?.id ?? null;
 }

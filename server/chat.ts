@@ -11,7 +11,7 @@ import type { Outcome } from './agent.js';
 import { getProfile } from './profile.js';
 
 const request = z.union([
-  z.object({ text: z.string().trim().min(1).max(1200) }).strict(),
+  z.object({ text: z.string().trim().min(1).max(1200), visibleConfirmationId: z.string().uuid().optional() }).strict(),
   z.object({ approval: z.object({ confirmationId: z.string().uuid(), decision: z.enum(['approve', 'decline']) }).strict() }).strict(),
 ]);
 export const chat = Router();
@@ -44,7 +44,8 @@ chat.post('/chat', async (req, res) => {
   const heartbeat = setInterval(() => publish({ type: 'ping' }), 5000);
   try {
     let result: Outcome;
-    if (decision && (!turn.pending || ('approval' in input && input.approval.confirmationId !== turn.pending.confirmationId))) {
+    const visibleId = 'approval' in input ? input.approval.confirmationId : input.visibleConfirmationId;
+    if (decision && (!turn.pending || visibleId !== turn.pending.confirmationId)) {
       throw new HttpError('STALE_CONFIRMATION', 'This preview is no longer active. Review your cart again before placing an order.', 409);
     }
     const saved = await history(userId);

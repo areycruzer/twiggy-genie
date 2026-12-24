@@ -255,3 +255,128 @@ test('placement without a preview ID leaves the existing cart intact', async () 
   assert.equal(state.orders.length, 0)
   assert.equal(state.cart.totalPaise, 34300)
 })
+
+test('combined exclusions apply to both soy and peanuts in a single request', async () => {
+  for (const dish of ['lemon rice', 'Schezwan fried rice']) {
+    const token = await freshToken()
+    const result = await chat(token, { text: 'Order ' + dish + ', no soy and peanuts' })
+    assert.equal(result.error, null)
+    assert(result.text.trim())
+    assert.deepEqual(result.cart.items, [])
+    assert.equal(result.pending, null)
+    assert.equal(result.orders.length, 0)
+  }
+})
+
+test('an unknown allergy alongside a known exclusion triggers clarification', async () => {
+  const result = await chat(await freshToken(), { text: 'Order lemon rice without soy and sesame' })
+  assert.equal(result.error, null)
+  assert.match(result.text, /\?/)
+  assert.deepEqual(result.cart.items, [])
+  assert.equal(result.pending, null)
+  assert.equal(result.orders.length, 0)
+})
+
+test('explicit veg fried rice overrides a nonveg profile without permitting egg', async () => {
+  const { dishById } = await import('./fixtures.js')
+  const token = await freshToken({ ...defaultProfile, diet: 'nonveg' })
+  const result = await chat(token, { text: 'Order veg fried rice' })
+  assert.equal(result.error, null)
+  assert(result.pending)
+  assert.equal(result.cart.items.length, 1)
+  const item = result.cart.items[0]
+  assert(item)
+  const dish = dishById.get(item.id)
+  assert.equal(dish?.veg_type, 'veg')
+  assert.match(dish.name, /fried rice/i)
+})
+
+test('a duration is not a rupee cap, and a later price ceiling still applies', async () => {
+  const timely = await chat(await freshToken(), { text: 'Order Mysore Masala Dosa within 60 minutes' })
+  assert.equal(timely.error, null)
+  assert(timely.pending && timely.cart.totalPaise > 6000)
+  assert(timely.cart.etaMinutes !== null && timely.cart.etaMinutes <= 60)
+  for (const caps of ['under 60 minutes under ₹200', 'under ₹500, actually under ₹200']) {
+    const overBudget = await chat(await freshToken(), { text: 'Order Mysore Masala Dosa ' + caps })
+    assert.equal(overBudget.error, null)
+    assert.equal(overBudget.pending, null)
+    assert.deepEqual(overBudget.cart.items, [])
+    assert.equal(overBudget.orders.length, 0)
+  }
+})
+
+test('both the dish and named restaurant must match before an item is added', async () => {
+  const { dishById } = await import('./fixtures.js')
+  const available = await chat(await freshToken(), { text: 'Order Lemon Rice from Chaat Hub 1' })
+  assert.equal(available.error, null)
+  assert(available.pending)
+  assert.equal(available.cart.restaurantId, 'R001')
+  assert.equal(available.cart.items.length, 1)
+  const item = available.cart.items[0]
+  assert(item)
+  assert.match(dishById.get(item.id)?.name ?? '', /^Lemon Rice\b/i)
+  const token = await freshToken({ ...defaultProfile, diet: 'nonveg' })
+  const unavailable = await chat(token, { text: 'Order Egg Fried Rice from Chaat Hub 1' })
+  assert.equal(unavailable.error, null)
+  assert.equal(unavailable.pending, null)
+  assert.deepEqual(unavailable.cart.items, [])
+  assert.equal(unavailable.orders.length, 0)
+})
+
+test('removing an absent named dish does not remove the sole cart item', async () => {
+  const token = await freshToken()
+  const before = await chat(token, { text: 'Order Mysore Masala Dosa' })
+  assert(before.pending && before.cart.items.length === 1)
+  const after = await chat(token, { text: 'Remove lemon rice' })
+  assert.equal(after.error, null)
+  assert.deepEqual(after.cart, before.cart)
+  assert.equal(after.orders.length, 0)
+})
+
+test('typed yes requires the exact visible preview after a quantity edit', async () => {
+  const token = await freshToken()
+  const original = await chat(token, { text: 'Order Mysore Masala Dosa' })
+  assert(original.pending)
+  const edited = await chat(token, { text: 'Make it two' })
+  assert(edited.pending)
+  assert.notEqual(original.pending.confirmationId, edited.pending.confirmationId)
+  for (const visibleConfirmationId of [undefined, original.pending.confirmationId]) {
+    const stale = { text: 'yes', visibleConfirmationId }
+    const refusal = await chat(token, stale)
+    assert.deepEqual(refusal.cart, edited.cart)
+    assert.deepEqual(refusal.orders, [])
+    assert(!refusal.tools.some(tool => tool.name === 'place_order'))
+  }
+  const matching = { text: 'yes', visibleConfirmationId: edited.pending.confirmationId }
+  const accepted = await chat(token, matching)
+  assert.equal(accepted.error, null)
+  assert.equal(accepted.orders.length, 1)
+  assert.deepEqual(accepted.orders[0]?.cart.items, edited.cart.items)
+  assert.deepEqual(accepted.cart.items, [])
+})
+
+test('cancellation rejects an unknown prefix and targets the displayed order, even when older', async () => {
+  const token = await freshToken()
+  async function place() {
+    const turn = await chat(token, { text: 'Order Mysore Masala Dosa' })
+    assert(turn.pending)
+    const placed = await chat(token, { approval: { confirmationId: turn.pending.confirmationId, decision: 'approve' } })
+    assert.equal(placed.error, null)
+    const order = placed.orders.find(item => placed.text.includes(item.orderId.slice(0, 8)))
+    assert(order, 'confirmation should display the order reference')
+    return order.orderId
+  }
+  const first = await place()
+  const latest = await place()
+  assert.notEqual(first, latest)
+  const unknown = ['12345678', 'deadbeef', 'aabbccdd'].find(id => !first.startsWith(id) && !latest.startsWith(id))
+  assert(unknown)
+  const rejected = await chat(token, { text: 'Cancel order ' + unknown })
+  assert.equal(rejected.orders.length, 2)
+  assert(!rejected.orders.some(order => order.status === 'CANCELLED'))
+  assert(!rejected.tools.some(tool => tool.name === 'cancel_order'))
+  const accepted = await chat(token, { text: 'Cancel order ' + first.slice(0, 8) })
+  assert.equal(accepted.error, null)
+  assert.equal(accepted.orders.length, 2)
+  assert.deepEqual(accepted.orders.filter(order => order.status === 'CANCELLED').map(order => order.orderId), [first])
+})

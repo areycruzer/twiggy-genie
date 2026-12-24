@@ -7,10 +7,33 @@ const quantityBeforeFood = new RegExp(`^(?:(?:please\\s+)?(?:order|get me|add|i 
 const quantityEdit = new RegExp(`\\b(?:make (?:it|that)|change (?:it|quantity) to|set (?:it|quantity) to|quantity to|for)\\s+${numberPattern}\\b`, 'i');
 const numberedCuisineFree = /\b(desserts?|sweets?)\b/i;
 const types = ['South Indian', 'North Indian', 'Street Food', 'Chinese', 'Healthy', 'Seafood', 'Biryani', 'Desserts'] as const;
-const knownAllergen = 'peanuts?|groundnuts?|tree[ _-]?nuts?|cashews?|almonds?|soybeans?|soya?|shellfish|dairy|milk|lactose|gluten|wheat|eggs?|nuts?';
-const exclude = new RegExp(`\\b(?:no|without|free of|allerg(?:ic to|y to)|avoid|exclude)\\s+(${knownAllergen})(?=\\b)`, 'gi');
+const knownAllergen = 'peanuts?|groundnuts?|tree[ _-]?nuts?|cashews?|almonds?|soybeans?|soya?|shellfish|shrimp|prawns?|dairy|milk|lactose|gluten|wheat|eggs?|nuts?';
 const free = new RegExp(`\\b(${knownAllergen})[ -]+free\\b`, 'gi');
-const allergyClause = /\ballergic to\s+([^,.;!?]{1,70})/i;
+const allergenAtStart = new RegExp(`^(${knownAllergen})\\b`, 'i');
+const exclusion = /\b(?:no(?!\s+(?:more than|spice|order)\b)|without|free of|allerg(?:ic to|y to|ies to)|avoid|exclude)\s+/gi;
+
+function allergyRestrictions(text: string) {
+  const labels = [...text.matchAll(free)].flatMap(match => match[1] ? [match[1]] : []);
+  let unknownAllergy = false;
+  for (const marker of text.matchAll(exclusion)) {
+    let rest = text.slice(marker.index + marker[0].length);
+    while (rest) {
+      const label = allergenAtStart.exec(rest)?.[1];
+      if (!label) {
+        unknownAllergy = true;
+        break;
+      }
+      labels.push(label);
+      rest = rest.slice(label.length);
+      const separator = /^\s*(?:,\s*(?:(?:and|or)\s+)?|(?:and|or)\s+|[&/]+\s*)/i.exec(rest)?.[0];
+      if (!separator) break;
+      rest = rest.slice(separator.length);
+      if (/^(?:i|i'm|we|under|within|below|budget|for|please|want|order|get|show|no|without|avoid|exclude|but|make|in|with|from|that)\b/i.test(rest)) break;
+    }
+  }
+  return { labels: normalizeAllergens(labels), unknownAllergy };
+}
+
 const vague = /^(?:(?:i want|find me|order|suggest|get me|recommend)\s+)?(?:something(?: nice| good| tasty)?|anything(?: good)?|food|dinner|lunch)\s*[.!?]*$/i;
 const edit = /\b(make (?:it|that)|quantity|swap|replace|remove|less spicy|more spicy)\b/i;
 const ord = /\b(order|add|checkout|place|take it|get me|i want|i'd like)\b/i;
@@ -18,19 +41,20 @@ const ord = /\b(order|add|checkout|place|take it|get me|i want|i'd like)\b/i;
 function asQuantity(value: string | undefined) {
   if (!value) return undefined;
   const numeric = Number(value);
-  if (Number.isInteger(numeric)) return Math.min(99, Math.max(1, numeric));
+  if (Number.isInteger(numeric)) return numeric;
   return numberWords[value.toLowerCase() as keyof typeof numberWords];
 }
 
 export function rupeeLimit(text: string) {
-  const value = /\b(?:under|less than|below)\s*(?:₹|rs\.?\s*|inr\s*)?(\d[\d,]*(?:\.\d{1,2})?)/i.exec(text);
-  const inclusive = /\b(?:max(?:imum)?(?: of)?|at most|up to|within|budget(?: is| of|:)?|no more than)\s*(?:₹|rs\.?\s*|inr\s*)?(\d[\d,]*(?:\.\d{1,2})?)/i.exec(text);
-  const duration = value && /^\s*(?:mins?|minutes?)\b/i.test(text.slice(value.index + value[0].length));
-  const amount = duration ? null : value;
-  const digits = amount?.[1] ?? inclusive?.[1];
-  if (!digits) return undefined;
-  const paise = Math.round(Number(digits.replaceAll(',', '')) * 100) - (amount ? 1 : 0);
-  return Math.min(100_000, Math.max(0.01, paise / 100));
+  const limits = /\b(under|less than|below|max(?:imum)?(?: of)?|at most|up to|within|budget(?: is| of|:)?|no more than)\s*(?:₹|rs\.?\s*|inr\s*)?(\d[\d,]*(?:\.\d{1,2})?)/gi;
+  let cap: number | undefined;
+  for (const match of text.matchAll(limits)) {
+    if (/^\s*(?:mins?|minutes?|hrs?|hours?)\b/i.test(text.slice(match.index + match[0].length))) continue;
+    const strict = /^(?:under|less than|below)$/i.test(match[1]!);
+    const paise = Math.round(Number(match[2]!.replaceAll(',', '')) * 100) - (strict ? 1 : 0);
+    cap = Math.min(cap ?? 100_000, Math.max(0.01, paise / 100));
+  }
+  return cap;
 }
 
 export function explicitBudgetUpdate(text: string) {
@@ -39,11 +63,10 @@ export function explicitBudgetUpdate(text: string) {
 }
 
 function dishQuery(text: string, cuisine: string | undefined) {
-  const restaurant = /\bfrom\s+(.{2,65}?)(?:\s+(?:under|within|without|no|and no|with no)\b|[,.!?]|$)/i.exec(text)?.[1];
-  if (restaurant) return restaurant.trim();
   const cleaned = text.toLowerCase().replace(/^[\s]*(?:please\s+)?(?:could you\s+)?(?:i would like|i'd like|i want|get me|find me|show me|bring me|recommend|add|order|suggest)\s+/i, '')
     .replace(quantityBeforeFood, '')
-    .split(/\b(?:under|below|within|for\s+(?:the|a|two|three|\d+)|that arrives|in\s+\d+\s*min|with(?:out)?\s+(?:no\s+)?(?:peanuts?|nuts?|dairy|milk|gluten|eggs?|soy|shellfish)|(?:i am|i'm)\s+(?:allergic|vegetarian|veg)|no\s+(?:peanuts?|nuts?|dairy|milk|gluten|eggs?|soy|shellfish))\b/i)[0] ?? '';
+    .replace(free, ' ')
+    .split(/\b(?:from|under|below|within|less than|at most|up to|max(?:imum)?|budget|no more than|for\s+(?:the|a|two|three|\d+)|that arrives|in\s+\d+\s*mins?|in\s+\d+\s*minutes?|(?:and |with )?(?:without|no|avoid|exclude|free of)|(?:i am|i'm)\s+(?:allergic|vegetarian|veg)|allerg(?:ic to|y to|ies to))\b/i)[0] ?? '';
   const query = cleaned.replace(/\b(?:a|an|the|light|something|anything|spicy|very|mild|nice|some|please|today|food|me|first|option)\b/g, ' ')
     .replace(/\b(?:vegetarian|vegan|veg|jain|eggetarian|nonveg|dinner|lunch|breakfast|meal|gluten[ -]+free|dairy[ -]+free)\b/g, ' ')
     .replace(/[^a-z0-9'\s-]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -57,27 +80,27 @@ export function readIntent(text: string) {
     if (name === 'Desserts') return numberedCuisineFree.test(text);
     return text.toLowerCase().includes(name.toLowerCase());
   });
-  const labels = [...text.matchAll(exclude), ...text.matchAll(free)].flatMap(match => match[1] ? [match[1]] : []);
-  const rawAllergy = allergyClause.exec(text)?.[1]?.trim().split(/\s+(?:under|in|for|and want|but)\b/i)[0];
-  const allergyLabels = rawAllergy?.split(/\s+(?:and|or)\s+/i).map(label => label.trim()) ?? [];
-  const unknownAllergy = allergyLabels.some(label => !new RegExp(`^(?:${knownAllergen})$`, 'i').test(label));
-  const safeLabels = unknownAllergy ? labels : [...labels, ...allergyLabels];
-  const extraDiet: Diet | undefined = /\bjain\b/i.test(text) ? 'jain' : /\b(vegetarian|vegan|veg only)\b/i.test(text) ? 'veg' : undefined;
+  const { labels, unknownAllergy } = allergyRestrictions(text);
+  const dietText = text.replace(/\bnon[ -]?(?:veg|vegetarian)\b/gi, '');
+  const extraDiet: Diet | undefined = /\bjain\b/i.test(text) ? 'jain' :
+    /\b(?:vegetarian|vegan|veg)\b/i.test(dietText) ? 'veg' : /\beggetarian\b/i.test(text) ? 'eggetarian' : undefined;
+  const restaurantName = /\bfrom\s+(.{2,100}?)(?:\s+(?:under|within|without|no|and no|with no|please|for|below)\b|[,.!?]|$)/i.exec(text)?.[1]?.trim();
   const eta = /\b(?:in|within|under|arrives? (?:in|within))\s*(\d{1,3})\s*(?:mins?|minutes?)\b/i.exec(text)?.[1];
   const minRating = /\b(?:rated|rating(?: of)?|at least)\s*([1-5](?:\.\d)?)\s*(?:stars?|\+)/i.exec(text)?.[1];
   const quantity = asQuantity(quantityEdit.exec(text)?.[1] ?? quantityBeforeFood.exec(text)?.[1]);
   const maxTotal = rupeeLimit(text);
   const q = dishQuery(text, cuisine);
   const filters: Search = {
-    limit: 8, ...(q && !(cuisine === 'Desserts' && /^(?:desserts?|sweets?)$/.test(q)) ? { query: q } : {}),
+    limit: 8, ...(q && !(cuisine === 'Desserts' && /^(?:desserts?|sweets?)$/.test(q)) ? { query: q, dishOnly: true } : {}),
+    ...(restaurantName ? { restaurantName } : {}),
     ...(cuisine ? { cuisine } : {}), ...(extraDiet ? { diet: extraDiet } : {}),
-    ...(safeLabels.length ? { excludeAllergens: normalizeAllergens(safeLabels) } : {}),
+    ...(labels.length ? { excludeAllergens: labels } : {}),
     ...(maxTotal !== undefined ? { maxTotal } : {}), ...(quantity ? { quantity } : {}),
     ...(eta !== undefined ? { maxEtaMinutes: Number(eta) } : {}), ...(minRating ? { minRating: Number(minRating) } : {}),
     ...(/\b(?:less spicy|mild|not spicy|no spice)\b/i.test(text) ? { maxSpiceLevel: 2 } :
       /\b(?:spicy|hot and spicy)\b/i.test(text) ? { minSpiceLevel: 3 } : {}),
   };
-  const hasSpecific = Boolean(filters.query || cuisine || extraDiet || filters.excludeAllergens?.length ||
+  const hasSpecific = Boolean(filters.query || restaurantName || cuisine || extraDiet || filters.excludeAllergens?.length ||
     eta || maxTotal !== undefined || filters.minSpiceLevel !== undefined || filters.maxSpiceLevel !== undefined);
   return {
     filters, quantity, isEdit: edit.test(text), isVague: vague.test(text) && !hasSpecific, wantsOrder: ord.test(text),

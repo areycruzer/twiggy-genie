@@ -46,7 +46,7 @@ export type Pending = {
 export type Trace = { name: string; phase: 'start' | 'complete'; ok?: boolean }
 export type Message = { role: 'user' | 'assistant'; text: string; tools?: Trace[] }
 export type History = { messages: Message[]; pending: Pending | null }
-export type ChatInput = { text: string } | {
+export type ChatInput = { text: string; visibleConfirmationId?: string } | {
   approval: { confirmationId: string; decision: 'approve' | 'decline' }
 }
 export type StreamEvent =

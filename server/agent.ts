@@ -59,7 +59,7 @@ export async function decideApproval(call: CallTool, pending: Pending, decision:
   }
   const order = await call('place_order', { confirmationId: pending.confirmationId });
   const cart = await call('view_cart', {});
-  return { text: `Order placed. Your simulated order ${order.orderId.slice(0, 8)} totals ${money(order.totalPaise)}. You can track it in Orders.`, pending: null, cart, order };
+  return { text: `Order placed. Your simulated order ${order.orderId.slice(0, 8)} totals ${money(order.totalPaise)}. You can track it in Orders.`, pending: null, previous: null, cart, order };
 }
 
 function showDish(dish: Dish) {
@@ -67,10 +67,19 @@ function showDish(dish: Dish) {
 }
 
 function isEditSelection(text: string, items: Cart['items']) {
-  if (items.length === 1) return items[0];
   const normalized = text.toLowerCase();
-  const matches = items.filter(item => normalized.includes(item.name.toLowerCase()) ||
-    item.name.toLowerCase().split(' ').some(word => word.length >= 4 && normalized.includes(word)));
+  const named = /\b(?:remove|swap|replace)\s+(.+?)(?:\s+(?:from|for|with)\b|$)/.exec(normalized)?.[1];
+  if (named) {
+    const target = named.replace(/\b(?:please|the|my|this|that|it|item|dish)\b/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+    if (target) {
+      const matches = items.filter(item => item.id.toLowerCase() === target ||
+        (' ' + item.name.toLowerCase().replace(/[^a-z0-9]+/g, ' ') + ' ').includes(' ' + target + ' '));
+      return matches.length === 1 ? matches[0] : undefined;
+    }
+  }
+  if (items.length === 1) return items[0];
+  const matches = items.filter(item => normalized.includes(item.name.toLowerCase()));
   return matches.length === 1 ? matches[0] : undefined;
 }
 
@@ -78,7 +87,7 @@ async function cartEdit(turn: Turn, intent: ReturnType<typeof readIntent>): Prom
   const cart = await turn.call('view_cart', {});
   const item = isEditSelection(turn.text, cart.items);
   if (!item) {
-    if (cart.items.length === 0 && turn.previous && intent.quantity) {
+    if (cart.items.length === 0 && turn.previous && intent.quantity && /\bmake (?:it|that)\b/i.test(turn.text)) {
       return addDish(turn, turn.previous.dishId, turn.previous.filters, intent.quantity);
     }
     return { text: 'Which dish should I change in your cart?', pending: null, cart };
@@ -97,7 +106,7 @@ async function cartEdit(turn: Turn, intent: ReturnType<typeof readIntent>): Prom
     const eligible = await turn.call('get_menu', {
       restaurantId: item.restaurantId, ...constraints, maxSpiceLevel: newSpice,
       minSpiceLevel: /more spicy/i.test(turn.text) ? Math.min(5, item.spiceLevel + 1) : undefined,
-      query: target, quantity: item.quantity, limit: 40,
+      query: target, dishOnly: true, quantity: item.quantity, limit: 40,
     });
     const choice = eligible.dishes.find(dish => dish.id !== item.id && (!/less spicy/i.test(turn.text) || dish.spiceLevel < item.spiceLevel) &&
       (!/more spicy/i.test(turn.text) || dish.spiceLevel > item.spiceLevel));
@@ -127,11 +136,14 @@ export async function runTurn(turn: Turn): Promise<Outcome> {
     return { text: `Your default budget is now ${money(Math.round(newBudget * 100))}. What would you like me to look for?`, pending: null, previous: null };
   }
   let intent = readIntent(turn.text);
+  if (intent.quantity !== undefined && (intent.quantity < 1 || intent.quantity > 99)) {
+    return { text: 'How many servings would you like? Choose a quantity from 1 to 99.', pending: null };
+  }
   if (intent.unknownAllergy || intent.vegan) {
     return { text: 'I can’t verify that restriction from the available labels. Which supported allergen or diet should I use?', pending: null };
   }
   if (intent.wantsStatus || intent.wantsCancel) {
-    if (!turn.latestOrderId) return { text: 'There are no orders on this account yet.', pending: null };
+    if (!turn.latestOrderId) return { text: 'I couldn’t find a matching order on this account. Please check the order ID in Orders.', pending: null };
     const order = await turn.call(intent.wantsCancel ? 'cancel_order' : 'track_order', { orderId: turn.latestOrderId });
     return { text: `Your order is ${order.status.toLowerCase().replaceAll('_', ' ')}.`, pending: null, order };
   }
@@ -147,7 +159,7 @@ export async function runTurn(turn: Turn): Promise<Outcome> {
   const cuisine = turn.hints?.cuisine?.trim();
   const filters: Search = {
     ...intent.filters,
-    ...(query && !intent.hasSpecific ? { query } : {}),
+    ...(query && !intent.hasSpecific ? { query, dishOnly: true } : {}),
     ...(cuisine && !intent.hasSpecific ? { cuisine } : {}),
   };
   if (!intent.hasSpecific && !query && !cuisine) {
