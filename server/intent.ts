@@ -10,11 +10,13 @@ const types = ['South Indian', 'North Indian', 'Street Food', 'Chinese', 'Health
 const knownAllergen = 'peanuts?|groundnuts?|tree[ _-]?nuts?|cashews?|almonds?|soybeans?|soya?|shellfish|shrimp|prawns?|dairy|milk|lactose|gluten|wheat|eggs?|nuts?';
 const free = new RegExp(`\\b(${knownAllergen})[ -]+free\\b`, 'gi');
 const allergenAtStart = new RegExp(`^(${knownAllergen})\\b`, 'i');
-const exclusion = /\b(?:no(?!\s+(?:more than|spice|order)\b)|without|free of|allerg(?:ic to|y to|ies to)|avoid|exclude)\s+/gi;
+const exclusion = /\b(?:no(?!\s+(?:more than|spice|order)\b)|without|free of|allerg(?:ic|y|ies)\s+to|avoid|exclude)\s+/gi;
 
 function allergyRestrictions(text: string) {
   const labels = [...text.matchAll(free)].flatMap(match => match[1] ? [match[1]] : []);
-  let unknownAllergy = false;
+  // An unparsed allergy declaration must lead to clarification, even after
+  // a dish or budget clause that the search parser can already understand.
+  let unknownAllergy = /\ballerg(?:ic|y|ies)\b(?!\s+to\s+\S)/i.test(text);
   for (const marker of text.matchAll(exclusion)) {
     let rest = text.slice(marker.index + marker[0].length);
     while (rest) {
@@ -66,7 +68,7 @@ function dishQuery(text: string, cuisine: string | undefined) {
   const cleaned = text.toLowerCase().replace(/^[\s]*(?:please\s+)?(?:could you\s+)?(?:i would like|i'd like|i want|get me|find me|show me|bring me|recommend|add|order|suggest)\s+/i, '')
     .replace(quantityBeforeFood, '')
     .replace(free, ' ')
-    .split(/\b(?:from|under|below|within|less than|at most|up to|max(?:imum)?|budget|no more than|for\s+(?:the|a|two|three|\d+)|that arrives|in\s+\d+\s*mins?|in\s+\d+\s*minutes?|(?:and |with )?(?:without|no|avoid|exclude|free of)|(?:i am|i'm)\s+(?:allergic|vegetarian|veg)|allerg(?:ic to|y to|ies to))\b/i)[0] ?? '';
+    .split(/\b(?:from|under|below|within|less than|at most|up to|max(?:imum)?|budget|no more than|for\s+(?:the|a|two|three|\d+)|that arrives|in\s+\d+\s*mins?|in\s+\d+\s*minutes?|(?:and |with )?(?:without|no|avoid|exclude|free of)|(?:i am|i'm)\s+(?:allergic|vegetarian|veg)|allerg(?:ic|y|ies)\s+to)\b/i)[0] ?? '';
   const query = cleaned.replace(/\b(?:a|an|the|light|something|anything|spicy|very|mild|nice|some|please|today|food|me|first|option)\b/g, ' ')
     .replace(/\b(?:vegetarian|vegan|veg|jain|eggetarian|nonveg|dinner|lunch|breakfast|meal|gluten[ -]+free|dairy[ -]+free)\b/g, ' ')
     .replace(/[^a-z0-9'\s-]/g, ' ').replace(/\s+/g, ' ').trim();

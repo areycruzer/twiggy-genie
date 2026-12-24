@@ -28,7 +28,7 @@ app.get('/healthz', async (_req, res) => {
   res.status(ready ? 200 : 503).json({ ready, ...counts, mode: modelMode() });
 });
 
-app.use('/mcp', rateLimit(400), mcp);
+app.use('/mcp', rateLimit(1800), mcp);
 app.use('/api', (_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); }, verifyOrigin);
 
 for (const path of ['/auth/signup', '/auth/login', '/auth/demo']) app.use(`/api${path}`, rateLimit(20));
