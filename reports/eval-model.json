@@ -1,10 +1,10 @@
 {
   "provenance": {
-    "startedAt": "2026-12-24T19:59:22.156Z",
-    "finishedAt": "2026-12-24T19:59:47.728Z",
+    "startedAt": "2026-12-24T20:45:42.166Z",
+    "finishedAt": "2026-12-24T20:46:07.384Z",
     "appOrigin": "http://127.0.0.1:3015",
     "command": "npm run eval -- --require-model",
-    "commit": "01390f72e035c2f708b54d62184d25eb7f7ef830",
+    "commit": "c8a10fdf8b7f4c3919e54570ac11252003e7e137",
     "uncommittedSource": false,
     "defaultBudgetInr": 500,
     "followups": [
@@ -60,9 +60,9 @@
     ],
     "constraintViolations": 0,
     "violatingCases": [],
-    "averageToolCalls": 2.675,
-    "averageLatencyMs": 638.8,
-    "p95LatencyMs": 1044,
+    "averageToolCalls": 3.1,
+    "averageLatencyMs": 629.825,
+    "p95LatencyMs": 1108,
     "totalUsd": 0,
     "averageUsd": 0
   },
@@ -88,7 +88,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 60,
-      "elapsedMs": 854,
+      "elapsedMs": 701,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -155,7 +155,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order f620798d totals ₹272. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 4f2b0837 totals ₹272. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -203,7 +203,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 114,
-      "elapsedMs": 627,
+      "elapsedMs": 511,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -270,7 +270,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 64610bdb totals ₹483. You can track it in Orders.",
+          "response": "Order placed. Your simulated order dc3fd4c6 totals ₹483. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -320,13 +320,17 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 619,
-      "calls": 1,
+      "elapsedMs": 510,
+      "calls": 2,
       "costUsd": 0,
       "followups": [],
       "turns": [
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "search_restaurants",
               "ok": true
@@ -340,7 +344,7 @@
             "outputTokens": 43,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Chennai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Chennai within ₹500 that meets your request, diet and allergy restrictions. Here are other dishes that fit your remaining constraints.\n\n1. Medu Vada (Special) from Tiffin Junction 90 · ₹341 · about 21 min\n2. Egg Biryani (Large) from Desi House 12 · ₹272 · about 23 min\n3. Sprouts Chaat (Large) from Green Express 30 · ₹338 · about 30 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -370,7 +374,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 315,
-      "elapsedMs": 473,
+      "elapsedMs": 458,
       "calls": 0,
       "costUsd": 0,
       "followups": [],
@@ -415,13 +419,17 @@
       "fixtureMismatch": "No open match for paneer biryani in Pune",
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 560,
-      "calls": 1,
+      "elapsedMs": 557,
+      "calls": 2,
       "costUsd": 0,
       "followups": [],
       "turns": [
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "search_restaurants",
               "ok": true
@@ -435,7 +443,7 @@
             "outputTokens": 39,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Pune within ₹400 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Pune within ₹400 that meets your request, diet and allergy restrictions. Would you like to try a different dish or update your budget?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -468,13 +476,17 @@
       "fixtureMismatch": "No open match for spice house 7 in Bengaluru",
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 540,
-      "calls": 1,
+      "elapsedMs": 548,
+      "calls": 2,
       "costUsd": 0,
       "followups": [],
       "turns": [
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "search_restaurants",
               "ok": true
@@ -488,7 +500,7 @@
             "outputTokens": 39,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Bengaluru within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Bengaluru within ₹500 that meets your request, diet and allergy restrictions. Here are other dishes that fit your remaining constraints.\n\n1. Medu Vada from Sweet Corner 85 · ₹341 · about 21 min\n2. Rasmalai (Large) from Green Cafe 103 · ₹148 · about 25 min\n3. Chole Bhature (Combo) from Grill Co 43 · ₹286 · about 29 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -522,7 +534,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 169,
-      "elapsedMs": 621,
+      "elapsedMs": 551,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -589,7 +601,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 397fb304 totals ₹92. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 09bb5215 totals ₹92. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -636,7 +648,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 8,
-      "elapsedMs": 579,
+      "elapsedMs": 584,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -703,7 +715,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 891e3802 totals ₹462. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 5025923e totals ₹462. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -753,8 +765,8 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 82,
-      "elapsedMs": 1188,
-      "calls": 5,
+      "elapsedMs": 1167,
+      "calls": 6,
       "costUsd": 0,
       "followups": [
         "Add the first one",
@@ -776,7 +788,7 @@
             "outputTokens": 43,
             "cost": 0
           },
-          "response": "Here are some options that fit your request.\n\nRasmalai (Large) from Tiffin Darbar 63 · ₹187 · about 29 min\nPeanut Chikki from Dosa Co 87 · ₹151 · about 26 min\nMillet Khichdi (Special) from Tadka Co 57 · ₹270 · about 27 min\n\nTell me which one to add.",
+          "response": "Here are some options that fit your request.\n\n1. Rasmalai (Large) from Tiffin Darbar 63 · ₹187 · about 29 min\n2. Peanut Chikki from Dosa Co 87 · ₹151 · about 26 min\n3. Millet Khichdi (Special) from Tadka Co 57 · ₹270 · about 27 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -790,6 +802,10 @@
         },
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "add_to_cart",
               "ok": true
@@ -844,7 +860,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order dee70e31 totals ₹187. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 5f9cfbce totals ₹187. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -894,7 +910,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 594,
+      "elapsedMs": 561,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -914,7 +930,7 @@
             "outputTokens": 40,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Hyderabad within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Hyderabad within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish or update your budget?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -944,7 +960,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 365,
-      "elapsedMs": 469,
+      "elapsedMs": 530,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -997,13 +1013,17 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 650,
-      "calls": 1,
+      "elapsedMs": 601,
+      "calls": 2,
       "costUsd": 0,
       "followups": [],
       "turns": [
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "search_restaurants",
               "ok": true
@@ -1017,7 +1037,7 @@
             "outputTokens": 43,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Chennai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Chennai within ₹500 that meets your request, diet and allergy restrictions. Here are other dishes that fit your remaining constraints.\n\n1. Medu Vada (Special) from Tiffin Junction 90 · ₹341 · about 21 min\n2. Sprouts Chaat (Large) from Green Express 30 · ₹338 · about 30 min\n3. Chettinad Chicken from Masala Junction 18 · ₹409 · about 31 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -1050,8 +1070,8 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 36,
-      "elapsedMs": 966,
-      "calls": 5,
+      "elapsedMs": 980,
+      "calls": 6,
       "costUsd": 0,
       "followups": [
         "Add the first one",
@@ -1073,7 +1093,7 @@
             "outputTokens": 38,
             "cost": 0
           },
-          "response": "Here are some options that fit your request.\n\nFruit Custard from Desi Cafe 55 · ₹100 · about 37 min\nPeanut Chikki (Regular) from Desi Cafe 55 · ₹100 · about 50 min\nGulab Jamun (Regular) from Dosa Junction 7 · ₹148 · about 22 min\n\nTell me which one to add.",
+          "response": "Here are some options that fit your request.\n\n1. Fruit Custard from Desi Cafe 55 · ₹100 · about 37 min\n2. Peanut Chikki (Regular) from Desi Cafe 55 · ₹100 · about 50 min\n3. Gulab Jamun (Regular) from Dosa Junction 7 · ₹148 · about 22 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -1087,6 +1107,10 @@
         },
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "add_to_cart",
               "ok": true
@@ -1141,7 +1165,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order a6a1eceb totals ₹100. You can track it in Orders.",
+          "response": "Order placed. Your simulated order d68bb9a5 totals ₹100. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -1192,7 +1216,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 166,
-      "elapsedMs": 624,
+      "elapsedMs": 504,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -1259,7 +1283,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 23ad5f13 totals ₹204. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 797f5049 totals ₹204. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -1306,13 +1330,17 @@
       "fixtureMismatch": "No open match for chicken biryani in Delhi",
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 505,
-      "calls": 1,
+      "elapsedMs": 546,
+      "calls": 2,
       "costUsd": 0,
       "followups": [],
       "turns": [
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "search_restaurants",
               "ok": true
@@ -1326,7 +1354,7 @@
             "outputTokens": 37,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Delhi within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Delhi within ₹500 that meets your request, diet and allergy restrictions. Here are other dishes that fit your remaining constraints.\n\n1. Pani Puri from Dragon Kitchen 69 · ₹143 · about 19 min\n2. Chicken Kathi Roll from Dragon Kitchen 69 · ₹171 · about 22 min\n3. Veg Manchurian (Combo) from Dosa Junction 51 · ₹228 · about 24 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -1359,8 +1387,8 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 127,
-      "elapsedMs": 989,
-      "calls": 5,
+      "elapsedMs": 1097,
+      "calls": 6,
       "costUsd": 0,
       "followups": [
         "Add the first one",
@@ -1382,7 +1410,7 @@
             "outputTokens": 43,
             "cost": 0
           },
-          "response": "Here are some options that fit your request.\n\nMillet Khichdi from Spice House 94 · ₹322 · about 37 min\nIdli Sambar (Large) from Dosa Darbar 58 · ₹272 · about 47 min\nLemon Rice (Large) from Chaat Darbar 34 · ₹231 · about 24 min\n\nTell me which one to add.",
+          "response": "Here are some options that fit your request.\n\n1. Millet Khichdi from Spice House 94 · ₹322 · about 37 min\n2. Idli Sambar (Large) from Dosa Darbar 58 · ₹272 · about 47 min\n3. Lemon Rice (Large) from Chaat Darbar 34 · ₹231 · about 24 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -1396,6 +1424,10 @@
         },
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "add_to_cart",
               "ok": true
@@ -1450,7 +1482,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 8f4a44ea totals ₹322. You can track it in Orders.",
+          "response": "Order placed. Your simulated order be3ccc17 totals ₹322. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -1500,7 +1532,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 617,
+      "elapsedMs": 542,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -1520,7 +1552,7 @@
             "outputTokens": 40,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Pune within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Pune within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish or update your budget?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -1550,7 +1582,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 278,
-      "elapsedMs": 465,
+      "elapsedMs": 453,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -1603,13 +1635,17 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 550,
-      "calls": 1,
+      "elapsedMs": 728,
+      "calls": 2,
       "costUsd": 0,
       "followups": [],
       "turns": [
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "search_restaurants",
               "ok": true
@@ -1623,7 +1659,7 @@
             "outputTokens": 43,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Bengaluru within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Bengaluru within ₹500 that meets your request, diet and allergy restrictions. Here are other dishes that fit your remaining constraints.\n\n1. Dabeli (Large) from Urban Junction 109 · ₹92 · about 18 min\n2. Medu Vada from Sweet Corner 85 · ₹341 · about 21 min\n3. Rasmalai (Large) from Green Cafe 103 · ₹148 · about 25 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -1656,7 +1692,7 @@
       "fixtureMismatch": "No open match for Desserts in Mumbai",
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 557,
+      "elapsedMs": 615,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -1676,7 +1712,7 @@
             "outputTokens": 38,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Mumbai within ₹149.99 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Mumbai within ₹149.99 that meets your request, diet and allergy restrictions. Would you like to try a different dish or update your budget?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -1710,7 +1746,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 160,
-      "elapsedMs": 562,
+      "elapsedMs": 590,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -1777,7 +1813,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order ca39f613 totals ₹143. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 3c67b984 totals ₹143. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -1824,7 +1860,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 6,
-      "elapsedMs": 516,
+      "elapsedMs": 487,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -1891,7 +1927,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 83d8ca91 totals ₹456. You can track it in Orders.",
+          "response": "Order placed. Your simulated order ab9ae273 totals ₹456. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -1941,8 +1977,8 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 105,
-      "elapsedMs": 1044,
-      "calls": 5,
+      "elapsedMs": 1175,
+      "calls": 6,
       "costUsd": 0,
       "followups": [
         "Add the first one",
@@ -1964,7 +2000,7 @@
             "outputTokens": 43,
             "cost": 0
           },
-          "response": "Here are some options that fit your request.\n\nIdli Sambar (Regular) from Tadka Junction 29 · ₹286 · about 21 min\nJeera Rice from Spice Express 89 · ₹341 · about 29 min\nJeera Rice from Dosa House 41 · ₹228 · about 46 min\n\nTell me which one to add.",
+          "response": "Here are some options that fit your request.\n\n1. Idli Sambar (Regular) from Tadka Junction 29 · ₹286 · about 21 min\n2. Jeera Rice from Spice Express 89 · ₹341 · about 29 min\n3. Jeera Rice from Dosa House 41 · ₹228 · about 46 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -1978,6 +2014,10 @@
         },
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "add_to_cart",
               "ok": true
@@ -2032,7 +2072,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order b7cfcfc5 totals ₹286. You can track it in Orders.",
+          "response": "Order placed. Your simulated order c727a6b8 totals ₹286. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -2082,7 +2122,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 506,
+      "elapsedMs": 568,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -2102,7 +2142,7 @@
             "outputTokens": 40,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Chennai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Chennai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish or update your budget?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -2132,7 +2172,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 358,
-      "elapsedMs": 422,
+      "elapsedMs": 486,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -2185,13 +2225,17 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 562,
-      "calls": 1,
+      "elapsedMs": 662,
+      "calls": 2,
       "costUsd": 0,
       "followups": [],
       "turns": [
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "search_restaurants",
               "ok": true
@@ -2205,7 +2249,7 @@
             "outputTokens": 43,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Mumbai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Mumbai within ₹500 that meets your request, diet and allergy restrictions. Here are other dishes that fit your remaining constraints.\n\n1. Sprouts Chaat (Special) from Tadka Co 86 · ₹483 · about 27 min\n2. Dabeli from Spice Point 50 · ₹204 · about 28 min\n3. Veg Dum Biryani (Combo) from Tiffin Co 116 · ₹228 · about 32 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -2238,8 +2282,8 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 22,
-      "elapsedMs": 1046,
-      "calls": 5,
+      "elapsedMs": 927,
+      "calls": 6,
       "costUsd": 0,
       "followups": [
         "Add the first one",
@@ -2261,7 +2305,7 @@
             "outputTokens": 38,
             "cost": 0
           },
-          "response": "Here are some options that fit your request.\n\nGulab Jamun (Combo) from Sweet Co 111 · ₹100 · about 45 min\nGulab Jamun (Large) from Sweet Co 111 · ₹126 · about 35 min\nFruit Custard (Large) from Sweet Co 111 · ₹126 · about 27 min\n\nTell me which one to add.",
+          "response": "Here are some options that fit your request.\n\n1. Gulab Jamun (Combo) from Sweet Co 111 · ₹100 · about 45 min\n2. Gulab Jamun (Large) from Sweet Co 111 · ₹126 · about 35 min\n3. Fruit Custard (Large) from Sweet Co 111 · ₹126 · about 27 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -2275,6 +2319,10 @@
         },
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "add_to_cart",
               "ok": true
@@ -2329,7 +2377,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 872372d2 totals ₹100. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 9809575e totals ₹100. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -2380,7 +2428,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 138,
-      "elapsedMs": 552,
+      "elapsedMs": 533,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -2447,7 +2495,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order cda6f8d2 totals ₹286. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 7c1c3418 totals ₹286. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -2494,13 +2542,17 @@
       "fixtureMismatch": "No open match for chicken biryani in Pune",
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 475,
-      "calls": 1,
+      "elapsedMs": 493,
+      "calls": 2,
       "costUsd": 0,
       "followups": [],
       "turns": [
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "search_restaurants",
               "ok": true
@@ -2514,7 +2566,7 @@
             "outputTokens": 37,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Pune within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Pune within ₹500 that meets your request, diet and allergy restrictions. Here are other dishes that fit your remaining constraints.\n\n1. Chicken Kathi Roll from Dosa Cafe 53 · ₹136 · about 28 min\n2. Gulab Jamun (Regular) from Chaat Point 23 · ₹151 · about 29 min\n3. Egg Fried Rice from Desi Darbar 11 · ₹228 · about 34 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -2547,8 +2599,8 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 111,
-      "elapsedMs": 987,
-      "calls": 5,
+      "elapsedMs": 1108,
+      "calls": 6,
       "costUsd": 0,
       "followups": [
         "Add the first one",
@@ -2570,7 +2622,7 @@
             "outputTokens": 43,
             "cost": 0
           },
-          "response": "Here are some options that fit your request.\n\nMedu Vada (Special) from Tiffin Junction 90 · ₹341 · about 21 min\nSprouts Chaat (Large) from Green Express 30 · ₹338 · about 30 min\nMillet Khichdi (Regular) from Green Express 30 · ₹338 · about 35 min\n\nTell me which one to add.",
+          "response": "Here are some options that fit your request.\n\n1. Medu Vada (Special) from Tiffin Junction 90 · ₹341 · about 21 min\n2. Sprouts Chaat (Large) from Green Express 30 · ₹338 · about 30 min\n3. Millet Khichdi (Regular) from Green Express 30 · ₹338 · about 35 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -2584,6 +2636,10 @@
         },
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "add_to_cart",
               "ok": true
@@ -2638,7 +2694,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order bcba624e totals ₹341. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 121c6dcc totals ₹341. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -2688,7 +2744,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 550,
+      "elapsedMs": 538,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -2708,7 +2764,7 @@
             "outputTokens": 40,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Bengaluru within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Bengaluru within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish or update your budget?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -2738,7 +2794,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 267,
-      "elapsedMs": 455,
+      "elapsedMs": 392,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -2791,13 +2847,17 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 562,
-      "calls": 1,
+      "elapsedMs": 545,
+      "calls": 2,
       "costUsd": 0,
       "followups": [],
       "turns": [
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "search_restaurants",
               "ok": true
@@ -2811,7 +2871,7 @@
             "outputTokens": 43,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Delhi within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Delhi within ₹500 that meets your request, diet and allergy restrictions. Here are other dishes that fit your remaining constraints.\n\n1. Pani Puri from Dragon Kitchen 69 · ₹143 · about 19 min\n2. Veg Manchurian (Combo) from Dosa Junction 51 · ₹228 · about 24 min\n3. Pav Bhaji (Regular) from Dosa Cafe 21 · ₹92 · about 25 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -2844,7 +2904,7 @@
       "fixtureMismatch": "No open match for Desserts in Hyderabad",
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 603,
+      "elapsedMs": 473,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -2864,7 +2924,7 @@
             "outputTokens": 38,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Hyderabad within ₹149.99 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Hyderabad within ₹149.99 that meets your request, diet and allergy restrictions. Would you like to try a different dish or update your budget?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -2898,7 +2958,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 202,
-      "elapsedMs": 613,
+      "elapsedMs": 525,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -2965,7 +3025,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 912e08fc totals ₹286. You can track it in Orders.",
+          "response": "Order placed. Your simulated order aadfe672 totals ₹286. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -3012,7 +3072,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 13,
-      "elapsedMs": 487,
+      "elapsedMs": 482,
       "calls": 5,
       "costUsd": 0,
       "followups": [
@@ -3079,7 +3139,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 979681de totals ₹456. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 61e9a47b totals ₹456. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -3129,8 +3189,8 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 133,
-      "elapsedMs": 1003,
-      "calls": 5,
+      "elapsedMs": 1023,
+      "calls": 6,
       "costUsd": 0,
       "followups": [
         "Add the first one",
@@ -3152,7 +3212,7 @@
             "outputTokens": 43,
             "cost": 0
           },
-          "response": "Here are some options that fit your request.\n\nMedu Vada from Sweet Corner 85 · ₹341 · about 21 min\nRasmalai (Large) from Green Cafe 103 · ₹148 · about 25 min\nRasmalai (Large) from Biryani Express 31 · ₹124 · about 33 min\n\nTell me which one to add.",
+          "response": "Here are some options that fit your request.\n\n1. Medu Vada from Sweet Corner 85 · ₹341 · about 21 min\n2. Rasmalai (Large) from Green Cafe 103 · ₹148 · about 25 min\n3. Rasmalai (Large) from Biryani Express 31 · ₹124 · about 33 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -3166,6 +3226,10 @@
         },
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "add_to_cart",
               "ok": true
@@ -3220,7 +3284,7 @@
             "outputTokens": 0,
             "cost": null
           },
-          "response": "Order placed. Your simulated order 6790f989 totals ₹341. You can track it in Orders.",
+          "response": "Order placed. Your simulated order 06ba726b totals ₹341. You can track it in Orders.",
           "approvalStage": null,
           "cart": {
             "revision": 2,
@@ -3270,7 +3334,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 518,
+      "elapsedMs": 498,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -3290,7 +3354,7 @@
             "outputTokens": 40,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Mumbai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Mumbai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish or update your budget?",
           "approvalStage": null,
           "cart": {
             "revision": 0,
@@ -3320,7 +3384,7 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 315,
-      "elapsedMs": 466,
+      "elapsedMs": 424,
       "calls": 1,
       "costUsd": 0,
       "followups": [],
@@ -3373,13 +3437,17 @@
       "fixtureMismatch": null,
       "violations": [],
       "feasibleDishesBeforeEta": 0,
-      "elapsedMs": 576,
-      "calls": 1,
+      "elapsedMs": 520,
+      "calls": 2,
       "costUsd": 0,
       "followups": [],
       "turns": [
         {
           "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
             {
               "name": "search_restaurants",
               "ok": true
@@ -3393,7 +3461,7 @@
             "outputTokens": 43,
             "cost": 0
           },
-          "response": "I couldn’t find a matching dish in Hyderabad within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "response": "I couldn’t find an exact match in Hyderabad within ₹500 that meets your request, diet and allergy restrictions. Here are other dishes that fit your remaining constraints.\n\n1. Veg Dum Biryani (Combo) from Masala Point 100 · ₹286 · about 23 min\n2. Crab Masala (Large) from Spice Kitchen 16 · ₹395 · about 28 min\n3. Millet Khichdi from Spice House 94 · ₹322 · about 37 min\n\nWhich option would you like me to add?",
           "approvalStage": null,
           "cart": {
             "revision": 0,

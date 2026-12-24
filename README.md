@@ -16,7 +16,7 @@ For a quick walkthrough, set the budget to ₹800 and try **Order something spic
 | M2 · Commerce (15) | Ask for a dish under a price and delivery limit. The [MCP search contract](server/commerce/schemas.ts) also accepts cuisine, rating and dietary filters. Menus include open status. Checkout validates it again. |
 | M3 · Remote MCP (20) | Use the public evaluator token flow below. An independent MCP client can discover all eight typed tools, preview a cart and place a simulated order after explicit approval. |
 | M4 · Genie (20) | Ask “I want rice” and then “Add the second one.” Genie remembers the shown choices. “Make it two” on a populated cart replaces the preview. The chat shows each MCP tool as it runs. |
-| M5 · Guardrails (15) | Enable a peanut restriction and try an excluded dish. To exercise the extra approval, set the budget to ₹4,000 and ask for ten Chilli Paneer in Bengaluru on a fresh vegetarian account. The first click asks for the amount again. |
+| M5 · Guardrails (15) | Enable a peanut restriction and try an excluded dish. To exercise the extra approval, use a fresh Pune vegetarian account with no added allergens. Set the budget to ₹5,000 and say “Order 10 Chilli Paneer.” The first click asks for the amount again. |
 | M6 · Evaluation (10) | Read the [hosted Groq report](reports/eval-live-vercel-groq.json) for case-by-case tool traces, strict fulfillment, policy checks and provider usage. Reproduce it using the commands below. |
 | Engineering (10) | See the [architecture diagram and checkout design](ARCHITECTURE.md), [deployment runbook](DEPLOYMENT.md) and [integration tests](tests/integration.test.ts). |
 | Bonus · Tracking and memory | Order updates arrive while Orders is open. When an order reaches Delivered, ask “My usual.” A reorder gets a new preview and checks current restrictions and prices. |
@@ -103,24 +103,31 @@ Run `npx playwright install chromium` if Chrome or Playwright Chromium is absent
 
 The eval runner reads all 40 official cases by default, creates separate profiles, sends requests through Genie and authenticated MCP, and measures outcomes in browser-visible responses and server state. It preserves catalog mismatches in the denominator. Reports are emitted to `reports/eval-model.json` and `reports/eval-rules.json`. See [Architecture](ARCHITECTURE.md) and [Deployment](DEPLOYMENT.md).
 
-## Local verification results
+## Verification results
 
-The production build passed 37 PostgreSQL and HTTP integration tests, six Playwright checks across desktop and mobile, and the independent MCP Inspector sequence covering all eight tools. A local container also started from migrations and the organizer seed and passed the checkout smoke test. These results are from local instances. The public host passed six browser tests during its initial launch. After switching to Groq, a fresh browser showed AI chat, the HTTPS smoke exercised all eight MCP tools, and 25 selected live MCP integration tests passed.
+The current app revision passed 41 PostgreSQL and HTTP integration tests and 10 local Playwright checks across desktop and mobile. The live host passed four browser checks covering event-based tracking, account isolation and polling fallback, plus 25 selected integration checks for remote MCP and commerce. Its HTTPS smoke exercised all eight MCP tools, and independent MCP Inspector verified typed discovery and a live menu response. A local container also started from migrations and the organizer seed and passed the checkout smoke test.
+
+A live order progressed from Placed to Delivered across three SSE connections. Groq then previewed the remembered dish without placing a second order. A separate live conversation kept its cart empty until the user selected the second suggestion and confirmed that the preview contained that exact dish. [App revision CI](https://github.com/areycruzer/twiggy-genie/actions/runs/51664330057)
 
 | Mode | Fulfilled | Violations | Mean tools | Mean latency | p95 latency | Total model API fees |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Ollama Qwen3 1.7B | 34/40 (85%) | 0 | 2.675 | 638.8 ms | 1044 ms | USD 0.00 |
-| Deterministic rules | 34/40 (85%) | 0 | 2.675 | 14.5 ms | 26 ms | USD 0.00 |
+| Ollama Qwen3 1.7B, current revision | 34/40 (85%) | 0 | 3.10 | 629.8 ms | 1108 ms | USD 0.00 |
+| Guided mode, current revision | 34/40 (85%) | 0 | 3.30 | 18.7 ms | 32 ms | USD 0.00 |
+| Hosted Groq baseline | 34/40 (85%) | 0 | 2.675 | 2368.2 ms | 4306 ms | Provider did not report a charge |
 
 The six unfulfilled cases are 5, 6, 15, 20, 29 and 34. The preflight found unavailable exact dish, restaurant, or price matches in the provided data. These stay in the denominator. Genie can offer other dishes within the unchanged safety and price constraints and awaits a separate choice to add one. The separate software tests exercise the intended high-spend and catalog safety paths. Local model API fees exclude hardware and electricity.
 
 - [Model eval results](reports/eval-model.json)
 - [Rules eval results](reports/eval-rules.json)
 - [Independent local MCP Inspector result](reports/mcp-inspector.json)
+- [Independent live MCP Inspector result](reports/mcp-inspector-live.json)
 - [Hosted Groq eval](reports/eval-live-vercel-groq.json)
+- [Hosted Groq recheck on the current revision](reports/eval-live-vercel-groq-round2.json)
 - [Hosted Vercel rules baseline](reports/eval-live-vercel-rules.json)
 
-The current hosted Groq run verified a model response on all 40 official intents. It fulfilled 34 with zero recorded constraint violations. Six catalog mismatches stayed in the denominator. The mean was 2.675 tool calls and 2.37 seconds per case, excluding intentional quota pacing.
+The complete hosted baseline recorded GPT-OSS 20B usage on all 40 first turns. At the published developer rates, its 17,066 input and 3,703 output tokens are equivalent to about USD 0.00423 total, or USD 0.000106 per case. This is a list-price estimate. The run used Groq Free. Hosted latency excludes intentional quota pacing. [Groq model pricing](https://console.groq.com/docs/models)
+
+The current hosted revision used the same Groq model on all 12 rechecked cases. The set deliberately contains all six catalog gaps plus six fulfillable cases. All six fulfillable cases passed. All six catalog gaps left the cart untouched, with three offering other dishes under the current constraints. No constraint violations were recorded. This subset verifies the new hosted behavior within the free-tier request limit. The full 40-case rerun of this revision is the local model report above.
 
 ## AI usage
 
