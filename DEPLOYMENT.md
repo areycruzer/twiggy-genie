@@ -1,6 +1,6 @@
 # Round 2 deployment and submission
 
-The [public Vercel app](https://twiggy-genie-alpha-teal.vercel.app) and its [HTTPS MCP endpoint](https://twiggy-genie-alpha-teal.vercel.app/mcp) were checked without Vercel login. The live health check reports 120 restaurants and 3,000 dishes. The six browser tests and the checkout flow through all eight authenticated tools passed. The deployment is currently in rules mode. Vercel AI Gateway rejected model requests on the account's current billing or credit configuration. [Hosted eval report](reports/eval-live-vercel-rules.json)
+The [public Vercel app](https://twiggy-genie-alpha-teal.vercel.app) and its [HTTPS MCP endpoint](https://twiggy-genie-alpha-teal.vercel.app/mcp) were checked without Vercel login. The live health check reports 120 restaurants and 3,000 dishes. The six browser tests and the checkout flow through all eight authenticated tools passed. The public deployment uses Groq Free with GPT-OSS 20B. The hosted model run verified AI output on all 40 intents, fulfilled 34 and recorded zero constraint violations. All eight MCP tools passed the live smoke flow and 25 selected live MCP integration tests passed. [Hosted Groq eval](reports/eval-live-vercel-groq.json) · [Hosted rules baseline](reports/eval-live-vercel-rules.json)
 
 ## Deploy from a fresh remote repo
 

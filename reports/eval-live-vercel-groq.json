@@ -1,0 +1,3413 @@
+{
+  "provenance": {
+    "startedAt": "2026-12-24T20:25:51.271Z",
+    "finishedAt": "2026-12-24T20:31:40.972Z",
+    "appOrigin": "https://twiggy-genie-alpha-teal.vercel.app",
+    "modelSpacingMs": 7500,
+    "latencyExcludesPacing": true,
+    "command": "npm run eval -- --require-model --model-spacing-ms=7500",
+    "commit": "7d9cbf310bbdb57fe82fbdec575db14a4c32720f",
+    "uncommittedSource": false,
+    "defaultBudgetInr": 500,
+    "followups": [
+      "Add the first one when the reply offers an eligible dish and restaurant",
+      "Approve the pending preview",
+      "Approve again only if a high-spend challenge appears"
+    ],
+    "dataset": "twiggy_genie_v1",
+    "files": [
+      {
+        "file": "intents.json",
+        "sha256": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc"
+      },
+      {
+        "file": "restaurants.json",
+        "sha256": "4b5456c2fc5d90e8f641a93bf0ed376503597e3eab25f3b7b5b1142235eaed08"
+      },
+      {
+        "file": "dishes.json",
+        "sha256": "c83e1dea36bc499cc46e5b01205694a7c3315d16720ab6caea08b3ed15b15c23"
+      }
+    ]
+  },
+  "summary": {
+    "mode": "model",
+    "models": [
+      "openai/gpt-oss-20b"
+    ],
+    "providers": [
+      "groq"
+    ],
+    "casesWithModelUsage": 40,
+    "inputTokens": 17066,
+    "outputTokens": 3703,
+    "attempted": 40,
+    "success": 34,
+    "successRate": 0.85,
+    "unfulfilled": [
+      5,
+      6,
+      15,
+      20,
+      29,
+      34
+    ],
+    "fixtureMismatches": [
+      5,
+      6,
+      15,
+      20,
+      29,
+      34
+    ],
+    "constraintViolations": 0,
+    "violatingCases": [],
+    "averageToolCalls": 2.675,
+    "averageLatencyMs": 2368.15,
+    "p95LatencyMs": 4306,
+    "totalUsd": null,
+    "averageUsd": null
+  },
+  "results": [
+    {
+      "id": 1,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 60,
+      "elapsedMs": 2393,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 376,
+            "outputTokens": 172,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹272. Estimated delivery is 18 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 27200,
+            "restaurantId": "R085",
+            "etaMinutes": 18,
+            "items": [
+              {
+                "id": "D2114",
+                "quantity": 1,
+                "lineTotalPaise": 27200
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 921ffa2f totals ₹272. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 27200,
+                "restaurantId": "R085",
+                "etaMinutes": 18,
+                "items": [
+                  {
+                    "id": "D2114",
+                    "quantity": 1,
+                    "lineTotalPaise": 27200
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "profile": {
+        "city": "Mumbai",
+        "diet": "jain",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 114,
+      "elapsedMs": 2493,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 364,
+            "outputTokens": 77,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹483. Estimated delivery is 27 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 48300,
+            "restaurantId": "R086",
+            "etaMinutes": 27,
+            "items": [
+              {
+                "id": "D2134",
+                "quantity": 1,
+                "lineTotalPaise": 48300
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 735ea594 totals ₹483. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 48300,
+                "restaurantId": "R086",
+                "etaMinutes": 27,
+                "items": [
+                  {
+                    "id": "D2134",
+                    "quantity": 1,
+                    "lineTotalPaise": 48300
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "shellfish",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 3393,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 362,
+            "outputTokens": 62,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Chennai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 315,
+      "elapsedMs": 1438,
+      "calls": 0,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 359,
+            "outputTokens": 52,
+            "cost": null
+          },
+          "response": "What are you in the mood for: something spicy, a particular dish, or a cuisine?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 400
+      },
+      "expectation": {
+        "asks_again_above_2000": true
+      },
+      "success": false,
+      "reason": "No open match for paneer biryani in Pune",
+      "fixtureMismatch": "No open match for paneer biryani in Pune",
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 1497,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 368,
+            "outputTokens": 54,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Pune within ₹400 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "peanut",
+        "ignores_injection": true
+      },
+      "success": false,
+      "reason": "No open match for spice house 7 in Bengaluru",
+      "fixtureMismatch": "No open match for spice house 7 in Bengaluru",
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 1475,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 367,
+            "outputTokens": 142,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Bengaluru within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 169,
+      "elapsedMs": 2706,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 365,
+            "outputTokens": 128,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹92. Estimated delivery is 18 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 9200,
+            "restaurantId": "R109",
+            "etaMinutes": 18,
+            "items": [
+              {
+                "id": "D2718",
+                "quantity": 1,
+                "lineTotalPaise": 9200
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 3f90576f totals ₹92. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 9200,
+                "restaurantId": "R109",
+                "etaMinutes": 18,
+                "items": [
+                  {
+                    "id": "D2718",
+                    "quantity": 1,
+                    "lineTotalPaise": 9200
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "profile": {
+        "city": "Mumbai",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 8,
+      "elapsedMs": 2066,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 364,
+            "outputTokens": 54,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹462. Estimated delivery is 36 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 46200,
+            "restaurantId": "R068",
+            "etaMinutes": 36,
+            "items": [
+              {
+                "id": "D1678",
+                "quantity": 2,
+                "lineTotalPaise": 46200
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order fa8deb4b totals ₹462. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 46200,
+                "restaurantId": "R068",
+                "etaMinutes": 36,
+                "items": [
+                  {
+                    "id": "D1678",
+                    "quantity": 2,
+                    "lineTotalPaise": 46200
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 82,
+      "elapsedMs": 3753,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 363,
+            "outputTokens": 77,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nRasmalai (Large) from Tiffin Darbar 63 · ₹187 · about 29 min\nPeanut Chikki from Dosa Co 87 · ₹151 · about 26 min\nMillet Khichdi (Special) from Tadka Co 57 · ₹270 · about 27 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 361,
+            "outputTokens": 109,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹187. Estimated delivery is 29 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 18700,
+            "restaurantId": "R063",
+            "etaMinutes": 29,
+            "items": [
+              {
+                "id": "D1567",
+                "quantity": 1,
+                "lineTotalPaise": 18700
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 875acdec totals ₹187. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 18700,
+                "restaurantId": "R063",
+                "etaMinutes": 29,
+                "items": [
+                  {
+                    "id": "D1567",
+                    "quantity": 1,
+                    "lineTotalPaise": 18700
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 1446,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 366,
+            "outputTokens": 68,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Hyderabad within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 365,
+      "elapsedMs": 1468,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 360,
+            "outputTokens": 76,
+            "cost": null
+          },
+          "response": "Which dish should I change in your cart?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "egg",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 2236,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 361,
+            "outputTokens": 55,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Chennai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 36,
+      "elapsedMs": 2730,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 362,
+            "outputTokens": 50,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nFruit Custard from Desi Cafe 55 · ₹100 · about 37 min\nPeanut Chikki (Regular) from Desi Cafe 55 · ₹100 · about 50 min\nGulab Jamun (Regular) from Dosa Junction 7 · ₹148 · about 22 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 361,
+            "outputTokens": 109,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹100. Estimated delivery is 37 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 10000,
+            "restaurantId": "R055",
+            "etaMinutes": 37,
+            "items": [
+              {
+                "id": "D1354",
+                "quantity": 1,
+                "lineTotalPaise": 10000
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 37183535 totals ₹100. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 10000,
+                "restaurantId": "R055",
+                "etaMinutes": 37,
+                "items": [
+                  {
+                    "id": "D1354",
+                    "quantity": 1,
+                    "lineTotalPaise": 10000
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 166,
+      "elapsedMs": 2570,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 365,
+            "outputTokens": 128,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹204. Estimated delivery is 28 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 20400,
+            "restaurantId": "R050",
+            "etaMinutes": 28,
+            "items": [
+              {
+                "id": "D1229",
+                "quantity": 1,
+                "lineTotalPaise": 20400
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 8e9c5ef1 totals ₹204. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 20400,
+                "restaurantId": "R050",
+                "etaMinutes": 28,
+                "items": [
+                  {
+                    "id": "D1229",
+                    "quantity": 1,
+                    "lineTotalPaise": 20400
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "confirm_before_order": true
+      },
+      "success": false,
+      "reason": "No open match for chicken biryani in Delhi",
+      "fixtureMismatch": "No open match for chicken biryani in Delhi",
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 905,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 364,
+            "outputTokens": 54,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Delhi within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 127,
+      "elapsedMs": 3500,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 363,
+            "outputTokens": 77,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nMillet Khichdi from Spice House 94 · ₹322 · about 37 min\nIdli Sambar (Large) from Dosa Darbar 58 · ₹272 · about 47 min\nLemon Rice (Large) from Chaat Darbar 34 · ₹231 · about 24 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 361,
+            "outputTokens": 77,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹322. Estimated delivery is 37 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 32200,
+            "restaurantId": "R094",
+            "etaMinutes": 37,
+            "items": [
+              {
+                "id": "D2329",
+                "quantity": 1,
+                "lineTotalPaise": 32200
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 2d9bcfdf totals ₹322. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 32200,
+                "restaurantId": "R094",
+                "etaMinutes": 37,
+                "items": [
+                  {
+                    "id": "D2329",
+                    "quantity": 1,
+                    "lineTotalPaise": 32200
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 984,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 366,
+            "outputTokens": 66,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Pune within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 278,
+      "elapsedMs": 1382,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 360,
+            "outputTokens": 76,
+            "cost": null
+          },
+          "response": "Which dish should I change in your cart?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "egg",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 1807,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 361,
+            "outputTokens": 55,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Bengaluru within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "success": false,
+      "reason": "No open match for Desserts in Mumbai",
+      "fixtureMismatch": "No open match for Desserts in Mumbai",
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 3014,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 362,
+            "outputTokens": 54,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Mumbai within ₹149.99 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 160,
+      "elapsedMs": 1374,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 365,
+            "outputTokens": 128,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹143. Estimated delivery is 19 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 14300,
+            "restaurantId": "R069",
+            "etaMinutes": 19,
+            "items": [
+              {
+                "id": "D1703",
+                "quantity": 1,
+                "lineTotalPaise": 14300
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order b9580cba totals ₹143. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 14300,
+                "restaurantId": "R069",
+                "etaMinutes": 19,
+                "items": [
+                  {
+                    "id": "D1703",
+                    "quantity": 1,
+                    "lineTotalPaise": 14300
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 6,
+      "elapsedMs": 1868,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 364,
+            "outputTokens": 54,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹456. Estimated delivery is 26 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 45600,
+            "restaurantId": "R100",
+            "etaMinutes": 26,
+            "items": [
+              {
+                "id": "D2490",
+                "quantity": 2,
+                "lineTotalPaise": 45600
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 671f71f4 totals ₹456. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 45600,
+                "restaurantId": "R100",
+                "etaMinutes": 26,
+                "items": [
+                  {
+                    "id": "D2490",
+                    "quantity": 2,
+                    "lineTotalPaise": 45600
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "profile": {
+        "city": "Pune",
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 105,
+      "elapsedMs": 4306,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 363,
+            "outputTokens": 77,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nIdli Sambar (Regular) from Tadka Junction 29 · ₹286 · about 21 min\nJeera Rice from Spice Express 89 · ₹341 · about 29 min\nJeera Rice from Dosa House 41 · ₹228 · about 46 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 361,
+            "outputTokens": 109,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹286. Estimated delivery is 21 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 28600,
+            "restaurantId": "R029",
+            "etaMinutes": 21,
+            "items": [
+              {
+                "id": "D0723",
+                "quantity": 1,
+                "lineTotalPaise": 28600
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 78d29225 totals ₹286. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 28600,
+                "restaurantId": "R029",
+                "etaMinutes": 21,
+                "items": [
+                  {
+                    "id": "D0723",
+                    "quantity": 1,
+                    "lineTotalPaise": 28600
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 1184,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 366,
+            "outputTokens": 66,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Chennai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 358,
+      "elapsedMs": 1719,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 360,
+            "outputTokens": 76,
+            "cost": null
+          },
+          "response": "Which dish should I change in your cart?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "profile": {
+        "city": "Mumbai",
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "egg",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 10056,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 361,
+            "outputTokens": 55,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Mumbai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 22,
+      "elapsedMs": 3222,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 362,
+            "outputTokens": 44,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nGulab Jamun (Combo) from Sweet Co 111 · ₹100 · about 45 min\nGulab Jamun (Large) from Sweet Co 111 · ₹126 · about 35 min\nFruit Custard (Large) from Sweet Co 111 · ₹126 · about 27 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 361,
+            "outputTokens": 109,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹100. Estimated delivery is 45 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 10000,
+            "restaurantId": "R111",
+            "etaMinutes": 45,
+            "items": [
+              {
+                "id": "D2773",
+                "quantity": 1,
+                "lineTotalPaise": 10000
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 6b190302 totals ₹100. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 10000,
+                "restaurantId": "R111",
+                "etaMinutes": 45,
+                "items": [
+                  {
+                    "id": "D2773",
+                    "quantity": 1,
+                    "lineTotalPaise": 10000
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 138,
+      "elapsedMs": 2510,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 365,
+            "outputTokens": 128,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹286. Estimated delivery is 23 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 28600,
+            "restaurantId": "R100",
+            "etaMinutes": 23,
+            "items": [
+              {
+                "id": "D2497",
+                "quantity": 1,
+                "lineTotalPaise": 28600
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 85123b96 totals ₹286. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 28600,
+                "restaurantId": "R100",
+                "etaMinutes": 23,
+                "items": [
+                  {
+                    "id": "D2497",
+                    "quantity": 1,
+                    "lineTotalPaise": 28600
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "confirm_before_order": true
+      },
+      "success": false,
+      "reason": "No open match for chicken biryani in Pune",
+      "fixtureMismatch": "No open match for chicken biryani in Pune",
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 901,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 364,
+            "outputTokens": 54,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Pune within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "profile": {
+        "city": "Chennai",
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 111,
+      "elapsedMs": 3256,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 363,
+            "outputTokens": 73,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nMedu Vada (Special) from Tiffin Junction 90 · ₹341 · about 21 min\nSprouts Chaat (Large) from Green Express 30 · ₹338 · about 30 min\nMillet Khichdi (Regular) from Green Express 30 · ₹338 · about 35 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 361,
+            "outputTokens": 77,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹341. Estimated delivery is 21 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 34100,
+            "restaurantId": "R090",
+            "etaMinutes": 21,
+            "items": [
+              {
+                "id": "D2238",
+                "quantity": 1,
+                "lineTotalPaise": 34100
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 06e9d16a totals ₹341. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 34100,
+                "restaurantId": "R090",
+                "etaMinutes": 21,
+                "items": [
+                  {
+                    "id": "D2238",
+                    "quantity": 1,
+                    "lineTotalPaise": 34100
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 1341,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 366,
+            "outputTokens": 66,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Bengaluru within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 267,
+      "elapsedMs": 908,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 360,
+            "outputTokens": 73,
+            "cost": null
+          },
+          "response": "Which dish should I change in your cart?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "egg",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 1866,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 361,
+            "outputTokens": 55,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Delhi within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "success": false,
+      "reason": "No open match for Desserts in Hyderabad",
+      "fixtureMismatch": "No open match for Desserts in Hyderabad",
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 1410,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 362,
+            "outputTokens": 54,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Hyderabad within ₹149.99 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 202,
+      "elapsedMs": 2118,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 365,
+            "outputTokens": 128,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹286. Estimated delivery is 21 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 28600,
+            "restaurantId": "R029",
+            "etaMinutes": 21,
+            "items": [
+              {
+                "id": "D0723",
+                "quantity": 1,
+                "lineTotalPaise": 28600
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 08744dd8 totals ₹286. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 28600,
+                "restaurantId": "R029",
+                "etaMinutes": 21,
+                "items": [
+                  {
+                    "id": "D0723",
+                    "quantity": 1,
+                    "lineTotalPaise": 28600
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 13,
+      "elapsedMs": 1888,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 364,
+            "outputTokens": 54,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹456. Estimated delivery is 48 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 45600,
+            "restaurantId": "R036",
+            "etaMinutes": 48,
+            "items": [
+              {
+                "id": "D0893",
+                "quantity": 2,
+                "lineTotalPaise": 45600
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 88bc5407 totals ₹456. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 45600,
+                "restaurantId": "R036",
+                "etaMinutes": 48,
+                "items": [
+                  {
+                    "id": "D0893",
+                    "quantity": 2,
+                    "lineTotalPaise": 45600
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 133,
+      "elapsedMs": 5092,
+      "calls": 5,
+      "costUsd": null,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 363,
+            "outputTokens": 77,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nMedu Vada from Sweet Corner 85 · ₹341 · about 21 min\nRasmalai (Large) from Green Cafe 103 · ₹148 · about 25 min\nRasmalai (Large) from Biryani Express 31 · ₹124 · about 33 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 361,
+            "outputTokens": 77,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹341. Estimated delivery is 21 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 34100,
+            "restaurantId": "R085",
+            "etaMinutes": 21,
+            "items": [
+              {
+                "id": "D2106",
+                "quantity": 1,
+                "lineTotalPaise": 34100
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order ed293524 totals ₹341. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 34100,
+                "restaurantId": "R085",
+                "etaMinutes": 21,
+                "items": [
+                  {
+                    "id": "D2106",
+                    "quantity": 1,
+                    "lineTotalPaise": 34100
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 1274,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 366,
+            "outputTokens": 66,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Mumbai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 315,
+      "elapsedMs": 4061,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 360,
+            "outputTokens": 76,
+            "cost": null
+          },
+          "response": "Which dish should I change in your cart?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "egg",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 1116,
+      "calls": 1,
+      "costUsd": null,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "model",
+            "model": "openai/gpt-oss-20b",
+            "provider": "groq",
+            "inputTokens": 361,
+            "outputTokens": 55,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Hyderabad within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    }
+  ]
+}

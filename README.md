@@ -4,7 +4,7 @@ Twiggy Genie is a simulated food-ordering assistant for India AI Open Round 2, A
 
 ## Open the app
 
-[Open the public Vercel app](https://twiggy-genie-alpha-teal.vercel.app) or start a local instance at **http://127.0.0.1:3000**. The public [MCP endpoint](https://twiggy-genie-alpha-teal.vercel.app/mcp) uses the evaluator or signed-in token described below. The live deployment uses Neon and runs in rules mode while hosted model access is unavailable. Choose **Try the demo** for a fresh isolated account without shared credentials, or choose **Create account** and use a synthetic email and password. The profile controls city, diet, allergens, budget, and demo address. Orders and carts belong to that account.
+[Open the public Vercel app](https://twiggy-genie-alpha-teal.vercel.app) or start a local instance at **http://127.0.0.1:3000**. The public [MCP endpoint](https://twiggy-genie-alpha-teal.vercel.app/mcp) uses the evaluator or signed-in token described below. The live deployment uses Neon and Groq Free with GPT-OSS 20B. Choose **Try the demo** for a fresh isolated account without shared credentials, or choose **Create account** and use a synthetic email and password. The profile controls city, diet, allergens, budget, and demo address. Orders and carts belong to that account.
 
 For a quick walkthrough, set the budget to ₹800 and try **Order something spicy under ₹300**. Review the cart, approve from the preview, and open Orders. Try a quantity change before approval to see that the cart needs a new preview. A fresh-conversation request such as “Make it two” asks which dish first.
 
@@ -35,7 +35,7 @@ OLLAMA_URL=http://127.0.0.1:11434
 LLM_MODEL=qwen3:1.7b
 ```
 
-For a hosted provider, clear `OLLAMA_URL` and supply `LLM_BASE_URL`, `LLM_PROVIDER`, `LLM_MODEL` and a server-side `LLM_API_KEY` for a model with structured output support. The app labels no-model mode **Local rules**. A configured model failure surfaces an error. It cannot silently convert a model-required run into a rules run. Local model API fees are zero; hosted cost is reported only when the provider returns it.
+For a hosted provider, clear `OLLAMA_URL` and supply `LLM_BASE_URL`, `LLM_PROVIDER`, `LLM_MODEL` and a server-side `LLM_API_KEY` for a model with structured output support. The app labels rules mode **Guided mode**. A configured model failure surfaces an error. It cannot silently convert a model-required run into a rules run. Local model API fees are zero; hosted cost is reported only when the provider returns it.
 
 ## MCP evaluator
 
@@ -92,7 +92,7 @@ The eval runner reads all 40 official cases by default, creates separate profile
 
 ## Local verification results
 
-The production build passed 37 PostgreSQL and HTTP integration tests, six Playwright checks across desktop and mobile, and the independent MCP Inspector sequence covering all eight tools. A local container also started from migrations and the organizer seed and passed the checkout smoke test. These results are from local instances. The public host separately passed all six browser tests and an authenticated eight-tool HTTPS MCP smoke test in rules mode. It fulfilled 34 of 40 official intents with zero observed constraint violations. Six catalog mismatches stayed in the denominator.
+The production build passed 37 PostgreSQL and HTTP integration tests, six Playwright checks across desktop and mobile, and the independent MCP Inspector sequence covering all eight tools. A local container also started from migrations and the organizer seed and passed the checkout smoke test. These results are from local instances. The public host passed six browser tests during its initial launch. After switching to Groq, a fresh browser showed AI chat, the HTTPS smoke exercised all eight MCP tools, and 25 selected live MCP integration tests passed.
 
 | Mode | Fulfilled | Violations | Mean tools | Mean latency | p95 latency | Total model API fees |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -104,7 +104,10 @@ The six unfulfilled cases are 5, 6, 15, 20, 29 and 34. The preflight found unava
 - [Model eval results](reports/eval-model.json)
 - [Rules eval results](reports/eval-rules.json)
 - [Independent local MCP Inspector result](reports/mcp-inspector.json)
-- [Hosted Vercel rules eval](reports/eval-live-vercel-rules.json)
+- [Hosted Groq eval](reports/eval-live-vercel-groq.json)
+- [Hosted Vercel rules baseline](reports/eval-live-vercel-rules.json)
+
+The current hosted Groq run verified a model response on all 40 official intents. It fulfilled 34 with zero recorded constraint violations. Six catalog mismatches stayed in the denominator. The mean was 2.675 tool calls and 2.37 seconds per case, excluding intentional quota pacing.
 
 ## AI usage
 
