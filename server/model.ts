@@ -76,16 +76,21 @@ export async function inferIntent(input: string, signal: AbortSignal): Promise<{
     }
     const providerName = process.env.LLM_PROVIDER ?? 'openrouter';
     const viaGateway = useVercelGateway();
+    const groqReasoner = providerName === 'groq' && modelName.startsWith('openai/gpt-oss-');
     const model = viaGateway
       ? gateway(modelName)
       : createOpenAICompatible({
         name: providerName, baseURL: process.env.LLM_BASE_URL ?? 'https://openrouter.ai/api/v1',
         apiKey: process.env.LLM_API_KEY, supportsStructuredOutputs: true,
+        ...(groqReasoner ? {
+          transformRequestBody: ({ max_tokens, ...body }) => ({ ...body, max_completion_tokens: max_tokens }),
+        } : {}),
       }).chatModel(modelName);
+    const providerOptions: Parameters<typeof generateText>[0]['providerOptions'] = viaGateway ? { gateway: { has: ['structured-output'] } } :
+      groqReasoner ? { groq: { reasoningEffort: 'low' } } : undefined;
     const answer = await generateText({
       model, system, prompt: input, output: Output.object({ schema: planSchema }),
-      providerOptions: viaGateway ? { gateway: { has: ['structured-output'] } } : undefined,
-      maxOutputTokens: 180, temperature: 0, maxRetries: 0, abortSignal,
+      providerOptions, maxOutputTokens: groqReasoner ? 512 : 180, temperature: 0, maxRetries: 0, abortSignal,
     });
     const inputTokens = answer.usage.inputTokens ?? 0;
     const outputTokens = answer.usage.outputTokens ?? 0;

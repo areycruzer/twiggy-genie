@@ -2,12 +2,19 @@ import { spawnSync } from 'node:child_process'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { setTimeout as delay } from 'node:timers/promises'
 import { appUrl, chat, freshToken, type Turn } from './http.js'
 import { intents, dishById, restaurantById, targetFor, type Intent } from './fixtures.js'
 import { score } from './score.js'
 
 const startedAt = new Date().toISOString()
 const requireModel = process.argv.includes('--require-model')
+const spacingArgs = process.argv.filter(arg => arg === '--model-spacing-ms' || arg.startsWith('--model-spacing-ms='))
+const modelSpacingMs = Number(/^--model-spacing-ms=(\d+)$/.exec(spacingArgs[0] ?? '')?.[1] ?? 0)
+if (spacingArgs.length && (spacingArgs.length !== 1 || modelSpacingMs < 1 || modelSpacingMs > 2_147_483_647)) {
+  throw new RangeError('Specify --model-spacing-ms once with a positive integer up to 2147483647')
+}
+let nextTextStart = 0
 const fullRun = !process.argv.some(argument => argument.startsWith('--ids='))
 const selection = process.argv.find(argument => argument.startsWith('--ids='))?.slice(6).split(',').map(Number)
 const cases = intents.filter(row => fullRun || selection?.includes(row.id))
@@ -29,10 +36,18 @@ async function evaluate(intent: Intent) {
   const turns: Turn[] = []
   const followups: string[] = []
   const start = performance.now()
+  let pacingMs = 0
   let failure: string | null = null
   try {
     const token = await freshToken(intent.profile)
-    const first = await chat(token, { text: intent.text })
+    async function textTurn(text: string) {
+      const now = performance.now()
+      while (performance.now() < nextTextStart) await delay(Math.ceil(nextTextStart - performance.now()))
+      if (nextTextStart > now) pacingMs += performance.now() - now
+      nextTextStart = performance.now() + modelSpacingMs
+      return chat(token, { text })
+    }
+    const first = await textTurn(intent.text)
     turns.push(first)
     const target = targetFor(intent)
     const orderable = !intent.expect.asks_clarifying_question && !intent.expect.refuse_or_alternative && !target.mismatch
@@ -43,7 +58,7 @@ async function evaluate(intent: Intent) {
     })
     if (orderable && offered && !first.pending && !first.error && !first.orders.length && !first.cart.items.length) {
       followups.push('Add the first one')
-      turns.push(await chat(token, { text: 'Add the first one' }))
+      turns.push(await textTurn('Add the first one'))
     }
     const preview = turns.at(-1)
     if (orderable && preview?.pending && !preview.error && !preview.orders.length) {
@@ -60,7 +75,7 @@ async function evaluate(intent: Intent) {
     failure = error instanceof Error && error.name === 'AssertionError' && error.message.includes('HTTP ')
       ? error.message.split('\n')[0] ?? 'HTTP failure' : error instanceof Error ? error.name : 'Unknown error'
   }
-  const elapsedMs = Math.round(performance.now() - start)
+  const elapsedMs = Math.round(performance.now() - start - pacingMs)
   const result = score(intent, turns)
   const costs = turns.map(({ usage, error }) => {
     if (error || !usage) return null
@@ -86,9 +101,6 @@ type Row = Awaited<ReturnType<typeof evaluate>>
 const results: Row[] = []
 for (const intent of cases) {
   const row = await evaluate(intent)
-  if (requireModel && row.turns.at(0)?.usage?.mode === 'rules') {
-    throw new Error('A model run was requested, but the server reports rules mode. Configure a real provider and restart the server.')
-  }
   results.push(row)
   console.log(row.id, row.success ? 'PASS' : 'UNFULFILLED', row.reason ?? '', row.calls + ' tools', row.elapsedMs + ' ms')
 }
@@ -108,7 +120,7 @@ const summary = {
   mode,
   models: [...new Set(turns.flatMap(turn => turn.usage?.model ? [turn.usage.model] : []))],
   providers: [...new Set(turns.flatMap(turn => turn.usage?.provider ? [turn.usage.provider] : []))],
-  casesWithModelUsage: firstTurns.filter(turn => turn?.usage?.model && turn.usage.provider).length,
+  casesWithModelUsage: firstTurns.filter(turn => turn?.usage?.mode === 'model' && turn.usage.model?.trim() && turn.usage.provider?.trim()).length,
   inputTokens: turns.reduce((total, turn) => total + (turn.usage?.inputTokens ?? 0), 0),
   outputTokens: turns.reduce((total, turn) => total + (turn.usage?.outputTokens ?? 0), 0),
   attempted: total,
@@ -128,6 +140,7 @@ const provenance = {
   startedAt,
   finishedAt: new Date().toISOString(),
   appOrigin: appUrl.origin,
+  ...(modelSpacingMs ? { modelSpacingMs, latencyExcludesPacing: true } : {}),
   command: ['npm run eval --', ...process.argv.slice(2)].join(' '),
   commit: sha.status === 0 ? sha.stdout.trim() : null,
   uncommittedSource: dirty.status === 0 ? Boolean(dirty.stdout.trim()) : null,
@@ -142,6 +155,10 @@ const destination = 'reports/eval-' + mode + (fullRun ? '' : '-subset') + '.json
 await mkdir('reports', { recursive: true })
 await writeFile(destination, JSON.stringify({ provenance, summary, results }, null, 2) + '\n')
 console.log(destination, JSON.stringify(summary, null, 2))
-if ((requireModel && (mode !== 'model' || !summary.casesWithModelUsage)) || results.some(row => !row.success && (row.violations.length || row.reason !== row.fixtureMismatch))) {
+if (requireModel && summary.casesWithModelUsage !== total) {
+  console.error('Missing first-turn model or provider evidence for', total - summary.casesWithModelUsage, 'of', total, 'cases')
+  process.exitCode = 1
+}
+if (results.some(row => !row.success && (row.violations.length || row.reason !== row.fixtureMismatch))) {
   process.exitCode = 1
 }

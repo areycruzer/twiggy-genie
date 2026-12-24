@@ -26,6 +26,23 @@ On an enabled Vercel AI Gateway project, set `LLM_PROVIDER=vercel-ai-gateway` an
 
 Run `vercel build --prod` to inspect the production-shaped static and function outputs. Deploy with `vercel deploy --prod`, then repeat the health, browser and MCP checks against the public alias. [Vercel Express](https://vercel.com/docs/frameworks/backend/express) · [Vercel CLI integration](https://vercel.com/docs/cli/integration) · [Vercel AI Gateway authentication](https://vercel.com/docs/ai-gateway/authentication-and-byok)
 
+## Groq Free model on Vercel
+
+Save a [Groq Free API key](https://console.groq.com/keys) as the Sensitive Production variable `LLM_API_KEY` in [Vercel environment settings](https://vercel.com/areycruzers-projects/twiggy-genie/settings/environment-variables). Set the nonsecret configuration below for that environment.
+
+| Key | Value |
+| --- | --- |
+| `LLM_PROVIDER` | `groq` |
+| `LLM_BASE_URL` | `https://api.groq.com/openai/v1` |
+| `LLM_MODEL` | `openai/gpt-oss-20b` |
+
+Create a candidate with `vercel deploy --prod --skip-domain`. Check `/healthz` and run one authenticated Genie chat turn against that deployment. Confirm the usage event names Groq and the selected model before promoting it. After promotion, exercise public checkout and rerun the 40 official cases. The spacing flag applies separately to each model-using text turn and keeps the suite within the published Free request limit. [Groq Structured Outputs](https://console.groq.com/docs/structured-outputs) · [Groq rate limits](https://console.groq.com/docs/rate-limits)
+
+```sh
+APP_URL=https://twiggy-genie-alpha-teal.vercel.app npm run smoke:mcp
+APP_URL=https://twiggy-genie-alpha-teal.vercel.app npm run eval -- --require-model --model-spacing-ms=7500
+```
+
 ## Portal handoff
 
 The participant portal listed **27 December 2026 at 11:59 p.m. IST** when the brief was verified. It requires a public repo, live URL and a three-line description. Check both URLs before submitting. Present the sandbox demo access in the README, and keep the app accessible through January 31. [Participant portal](https://indiaaiopen.acciojob.com/aiopen/#submit)
