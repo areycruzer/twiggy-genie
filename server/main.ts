@@ -32,7 +32,7 @@ app.use('/mcp', rateLimit(1800), mcp);
 app.use('/api', (_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); }, verifyOrigin);
 
 for (const path of ['/auth/signup', '/auth/login', '/auth/demo']) app.use(`/api${path}`, rateLimit(20));
-app.use('/api/eval/token', rateLimit(80));
+app.use('/api/eval/token', rateLimit(160));
 app.use('/api/chat', rateLimit(180));
 app.use('/api', auth, chat);
 
