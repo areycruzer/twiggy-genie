@@ -1,6 +1,6 @@
 # Round 2 deployment and submission
 
-This workspace contains a complete local build. The repo and production URL must be publicly reachable before submission.
+The [public Vercel app](https://twiggy-genie-alpha-teal.vercel.app) and its [HTTPS MCP endpoint](https://twiggy-genie-alpha-teal.vercel.app/mcp) were checked without Vercel login. The live health check reports 120 restaurants and 3,000 dishes. The six browser tests and the checkout flow through all eight authenticated tools passed. The deployment is currently in rules mode. Vercel AI Gateway rejected model requests on the account's current billing or credit configuration. [Hosted eval report](reports/eval-live-vercel-rules.json)
 
 ## Deploy from a fresh remote repo
 
@@ -24,7 +24,7 @@ Attach persistent PostgreSQL to the production environment. Seed it from a trust
 
 On an enabled Vercel AI Gateway project, set `LLM_PROVIDER=vercel-ai-gateway` and `LLM_MODEL` to an authorized structured-output model. The AI SDK uses the project's OIDC credentials in production. An OpenAI-compatible model provider can instead use the configured `LLM_API_KEY`, `LLM_BASE_URL` and `LLM_MODEL` in the Vercel dashboard. With no model configuration, the live UI explicitly identifies rules mode and still supports ordering and MCP.
 
-Run `vercel build --prod` to inspect the production-shaped static and function outputs. Deploy with `vercel deploy --prod`, then run the hosted health, browser and MCP checks below. [Vercel Express](https://vercel.com/docs/frameworks/backend/express) · [Vercel CLI integration](https://vercel.com/docs/cli/integration) · [Vercel AI Gateway authentication](https://vercel.com/docs/ai-gateway/authentication-and-byok)
+Run `vercel build --prod` to inspect the production-shaped static and function outputs. Deploy with `vercel deploy --prod`, then repeat the health, browser and MCP checks against the public alias. [Vercel Express](https://vercel.com/docs/frameworks/backend/express) · [Vercel CLI integration](https://vercel.com/docs/cli/integration) · [Vercel AI Gateway authentication](https://vercel.com/docs/ai-gateway/authentication-and-byok)
 
 ## Portal handoff
 

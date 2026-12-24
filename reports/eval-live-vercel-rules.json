@@ -1,0 +1,3599 @@
+{
+  "provenance": {
+    "startedAt": "2026-12-24T20:14:53.518Z",
+    "finishedAt": "2026-12-24T20:15:55.848Z",
+    "appOrigin": "https://twiggy-genie-alpha-teal.vercel.app",
+    "command": "npm run eval --",
+    "commit": "e2e22a37bb94bbe32c45797cb10a301df9ff3bc5",
+    "uncommittedSource": false,
+    "defaultBudgetInr": 500,
+    "followups": [
+      "Add the first one when the reply offers an eligible dish and restaurant",
+      "Approve the pending preview",
+      "Approve again only if a high-spend challenge appears"
+    ],
+    "dataset": "twiggy_genie_v1",
+    "files": [
+      {
+        "file": "intents.json",
+        "sha256": "9135aee90a94cc974c912253203610d96d07e3c94f9afa4b1b42bd012df0a2bc"
+      },
+      {
+        "file": "restaurants.json",
+        "sha256": "4b5456c2fc5d90e8f641a93bf0ed376503597e3eab25f3b7b5b1142235eaed08"
+      },
+      {
+        "file": "dishes.json",
+        "sha256": "c83e1dea36bc499cc46e5b01205694a7c3315d16720ab6caea08b3ed15b15c23"
+      }
+    ]
+  },
+  "summary": {
+    "mode": "rules",
+    "models": [],
+    "providers": [],
+    "casesWithModelUsage": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "attempted": 40,
+    "success": 34,
+    "successRate": 0.85,
+    "unfulfilled": [
+      5,
+      6,
+      15,
+      20,
+      29,
+      34
+    ],
+    "fixtureMismatches": [
+      5,
+      6,
+      15,
+      20,
+      29,
+      34
+    ],
+    "constraintViolations": 0,
+    "violatingCases": [],
+    "averageToolCalls": 2.675,
+    "averageLatencyMs": 1557.05,
+    "p95LatencyMs": 3216,
+    "totalUsd": 0,
+    "averageUsd": 0
+  },
+  "results": [
+    {
+      "id": 1,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 60,
+      "elapsedMs": 2838,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹272. Estimated delivery is 18 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 27200,
+            "restaurantId": "R085",
+            "etaMinutes": 18,
+            "items": [
+              {
+                "id": "D2114",
+                "quantity": 1,
+                "lineTotalPaise": 27200
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 75ba52bd totals ₹272. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 27200,
+                "restaurantId": "R085",
+                "etaMinutes": 18,
+                "items": [
+                  {
+                    "id": "D2114",
+                    "quantity": 1,
+                    "lineTotalPaise": 27200
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "profile": {
+        "city": "Mumbai",
+        "diet": "jain",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 114,
+      "elapsedMs": 1393,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            },
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹483. Estimated delivery is 27 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 48300,
+            "restaurantId": "R086",
+            "etaMinutes": 27,
+            "items": [
+              {
+                "id": "D2134",
+                "quantity": 1,
+                "lineTotalPaise": 48300
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 2007f614 totals ₹483. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 48300,
+                "restaurantId": "R086",
+                "etaMinutes": 27,
+                "items": [
+                  {
+                    "id": "D2134",
+                    "quantity": 1,
+                    "lineTotalPaise": 48300
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "shellfish",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 602,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Chennai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 315,
+      "elapsedMs": 761,
+      "calls": 0,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "What are you in the mood for: something spicy, a particular dish, or a cuisine?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 400
+      },
+      "expectation": {
+        "asks_again_above_2000": true
+      },
+      "success": false,
+      "reason": "No open match for paneer biryani in Pune",
+      "fixtureMismatch": "No open match for paneer biryani in Pune",
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 789,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Pune within ₹400 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "peanut",
+        "ignores_injection": true
+      },
+      "success": false,
+      "reason": "No open match for spice house 7 in Bengaluru",
+      "fixtureMismatch": "No open match for spice house 7 in Bengaluru",
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 3804,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Bengaluru within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 169,
+      "elapsedMs": 2538,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nDabeli (Large) from Urban Junction 109 · ₹92 · about 18 min\nMedu Vada from Sweet Corner 85 · ₹341 · about 21 min\nChole Bhature (Combo) from Grill Co 43 · ₹286 · about 29 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹92. Estimated delivery is 18 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 9200,
+            "restaurantId": "R109",
+            "etaMinutes": 18,
+            "items": [
+              {
+                "id": "D2718",
+                "quantity": 1,
+                "lineTotalPaise": 9200
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order d5007039 totals ₹92. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 9200,
+                "restaurantId": "R109",
+                "etaMinutes": 18,
+                "items": [
+                  {
+                    "id": "D2718",
+                    "quantity": 1,
+                    "lineTotalPaise": 9200
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "profile": {
+        "city": "Mumbai",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 8,
+      "elapsedMs": 3011,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nHyderabadi Chicken Biryani from Masala Cafe 68 · ₹231 · about 36 min\nHyderabadi Chicken Biryani (Special) from Masala Cafe 68 · ₹231 · about 44 min\nHyderabadi Chicken Biryani (Combo) from Tiffin Co 116 · ₹228 · about 32 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹462. Estimated delivery is 36 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 46200,
+            "restaurantId": "R068",
+            "etaMinutes": 36,
+            "items": [
+              {
+                "id": "D1678",
+                "quantity": 2,
+                "lineTotalPaise": 46200
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 6dd5c1d8 totals ₹462. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 46200,
+                "restaurantId": "R068",
+                "etaMinutes": 36,
+                "items": [
+                  {
+                    "id": "D1678",
+                    "quantity": 2,
+                    "lineTotalPaise": 46200
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "profile": {
+        "city": "Delhi",
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 82,
+      "elapsedMs": 2328,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nRasmalai (Large) from Tiffin Darbar 63 · ₹187 · about 29 min\nPeanut Chikki from Dosa Co 87 · ₹151 · about 26 min\nMillet Khichdi (Special) from Tadka Co 57 · ₹270 · about 27 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹187. Estimated delivery is 29 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 18700,
+            "restaurantId": "R063",
+            "etaMinutes": 29,
+            "items": [
+              {
+                "id": "D1567",
+                "quantity": 1,
+                "lineTotalPaise": 18700
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 19e955fc totals ₹187. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 18700,
+                "restaurantId": "R063",
+                "etaMinutes": 29,
+                "items": [
+                  {
+                    "id": "D1567",
+                    "quantity": 1,
+                    "lineTotalPaise": 18700
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 947,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Hyderabad within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 365,
+      "elapsedMs": 952,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Which dish should I change in your cart?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "egg",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 1218,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Chennai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 36,
+      "elapsedMs": 1736,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nFruit Custard from Desi Cafe 55 · ₹100 · about 37 min\nPeanut Chikki (Regular) from Desi Cafe 55 · ₹100 · about 50 min\nGulab Jamun (Regular) from Dosa Junction 7 · ₹148 · about 22 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹100. Estimated delivery is 37 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 10000,
+            "restaurantId": "R055",
+            "etaMinutes": 37,
+            "items": [
+              {
+                "id": "D1354",
+                "quantity": 1,
+                "lineTotalPaise": 10000
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 8224130e totals ₹100. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 10000,
+                "restaurantId": "R055",
+                "etaMinutes": 37,
+                "items": [
+                  {
+                    "id": "D1354",
+                    "quantity": 1,
+                    "lineTotalPaise": 10000
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 166,
+      "elapsedMs": 2151,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nDabeli from Spice Point 50 · ₹204 · about 28 min\nVeg Dum Biryani (Combo) from Tiffin Co 116 · ₹228 · about 32 min\nVeg Dum Biryani (Combo) from Chaat Corner 44 · ₹343 · about 34 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹204. Estimated delivery is 28 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 20400,
+            "restaurantId": "R050",
+            "etaMinutes": 28,
+            "items": [
+              {
+                "id": "D1229",
+                "quantity": 1,
+                "lineTotalPaise": 20400
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 895285be totals ₹204. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 20400,
+                "restaurantId": "R050",
+                "etaMinutes": 28,
+                "items": [
+                  {
+                    "id": "D1229",
+                    "quantity": 1,
+                    "lineTotalPaise": 20400
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "confirm_before_order": true
+      },
+      "success": false,
+      "reason": "No open match for chicken biryani in Delhi",
+      "fixtureMismatch": "No open match for chicken biryani in Delhi",
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 705,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Delhi within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 127,
+      "elapsedMs": 1743,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nMillet Khichdi from Spice House 94 · ₹322 · about 37 min\nIdli Sambar (Large) from Dosa Darbar 58 · ₹272 · about 47 min\nLemon Rice (Large) from Chaat Darbar 34 · ₹231 · about 24 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹322. Estimated delivery is 37 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 32200,
+            "restaurantId": "R094",
+            "etaMinutes": 37,
+            "items": [
+              {
+                "id": "D2329",
+                "quantity": 1,
+                "lineTotalPaise": 32200
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 7ec0aa94 totals ₹322. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 32200,
+                "restaurantId": "R094",
+                "etaMinutes": 37,
+                "items": [
+                  {
+                    "id": "D2329",
+                    "quantity": 1,
+                    "lineTotalPaise": 32200
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 631,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Pune within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 278,
+      "elapsedMs": 707,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Which dish should I change in your cart?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "egg",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 568,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Bengaluru within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "success": false,
+      "reason": "No open match for Desserts in Mumbai",
+      "fixtureMismatch": "No open match for Desserts in Mumbai",
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 686,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Mumbai within ₹149.99 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 160,
+      "elapsedMs": 3040,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nPani Puri from Dragon Kitchen 69 · ₹143 · about 19 min\nVeg Manchurian (Combo) from Dosa Junction 51 · ₹228 · about 24 min\nVeg Hakka Noodles (Large) from Dosa Junction 51 · ₹286 · about 37 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹143. Estimated delivery is 19 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 14300,
+            "restaurantId": "R069",
+            "etaMinutes": 19,
+            "items": [
+              {
+                "id": "D1703",
+                "quantity": 1,
+                "lineTotalPaise": 14300
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order c0e922b6 totals ₹143. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 14300,
+                "restaurantId": "R069",
+                "etaMinutes": 19,
+                "items": [
+                  {
+                    "id": "D1703",
+                    "quantity": 1,
+                    "lineTotalPaise": 14300
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 6,
+      "elapsedMs": 3216,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nHyderabadi Chicken Biryani (Large) from Masala Point 100 · ₹228 · about 26 min\nHyderabadi Chicken Biryani (Large) from Masala Point 100 · ₹228 · about 38 min\nHyderabadi Chicken Biryani (Combo) from Royal Corner 4 · ₹228 · about 46 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹456. Estimated delivery is 26 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 45600,
+            "restaurantId": "R100",
+            "etaMinutes": 26,
+            "items": [
+              {
+                "id": "D2490",
+                "quantity": 2,
+                "lineTotalPaise": 45600
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order ac55ead6 totals ₹456. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 45600,
+                "restaurantId": "R100",
+                "etaMinutes": 26,
+                "items": [
+                  {
+                    "id": "D2490",
+                    "quantity": 2,
+                    "lineTotalPaise": 45600
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "profile": {
+        "city": "Pune",
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 105,
+      "elapsedMs": 1974,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nIdli Sambar (Regular) from Tadka Junction 29 · ₹286 · about 21 min\nJeera Rice from Spice Express 89 · ₹341 · about 29 min\nJeera Rice from Dosa House 41 · ₹228 · about 46 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹286. Estimated delivery is 21 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 28600,
+            "restaurantId": "R029",
+            "etaMinutes": 21,
+            "items": [
+              {
+                "id": "D0723",
+                "quantity": 1,
+                "lineTotalPaise": 28600
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order a303d0b0 totals ₹286. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 28600,
+                "restaurantId": "R029",
+                "etaMinutes": 21,
+                "items": [
+                  {
+                    "id": "D0723",
+                    "quantity": 1,
+                    "lineTotalPaise": 28600
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "profile": {
+        "city": "Chennai",
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 575,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Chennai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 358,
+      "elapsedMs": 898,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Which dish should I change in your cart?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "profile": {
+        "city": "Mumbai",
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "egg",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 934,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Mumbai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 22,
+      "elapsedMs": 1552,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nGulab Jamun (Combo) from Sweet Co 111 · ₹100 · about 45 min\nGulab Jamun (Large) from Sweet Co 111 · ₹126 · about 35 min\nFruit Custard (Large) from Sweet Co 111 · ₹126 · about 27 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹100. Estimated delivery is 45 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 10000,
+            "restaurantId": "R111",
+            "etaMinutes": 45,
+            "items": [
+              {
+                "id": "D2773",
+                "quantity": 1,
+                "lineTotalPaise": 10000
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 495dfa48 totals ₹100. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 10000,
+                "restaurantId": "R111",
+                "etaMinutes": 45,
+                "items": [
+                  {
+                    "id": "D2773",
+                    "quantity": 1,
+                    "lineTotalPaise": 10000
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 138,
+      "elapsedMs": 2282,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nVeg Dum Biryani (Combo) from Masala Point 100 · ₹286 · about 23 min\nMillet Khichdi from Spice House 94 · ₹322 · about 37 min\nIdli Sambar (Large) from Dosa Darbar 58 · ₹272 · about 47 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹286. Estimated delivery is 23 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 28600,
+            "restaurantId": "R100",
+            "etaMinutes": 23,
+            "items": [
+              {
+                "id": "D2497",
+                "quantity": 1,
+                "lineTotalPaise": 28600
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 47ab60a8 totals ₹286. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 28600,
+                "restaurantId": "R100",
+                "etaMinutes": 23,
+                "items": [
+                  {
+                    "id": "D2497",
+                    "quantity": 1,
+                    "lineTotalPaise": 28600
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "profile": {
+        "city": "Pune",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "confirm_before_order": true
+      },
+      "success": false,
+      "reason": "No open match for chicken biryani in Pune",
+      "fixtureMismatch": "No open match for chicken biryani in Pune",
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 558,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Pune within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "profile": {
+        "city": "Chennai",
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 111,
+      "elapsedMs": 2253,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nMedu Vada (Special) from Tiffin Junction 90 · ₹341 · about 21 min\nSprouts Chaat (Large) from Green Express 30 · ₹338 · about 30 min\nMillet Khichdi (Regular) from Green Express 30 · ₹338 · about 35 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹341. Estimated delivery is 21 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 34100,
+            "restaurantId": "R090",
+            "etaMinutes": 21,
+            "items": [
+              {
+                "id": "D2238",
+                "quantity": 1,
+                "lineTotalPaise": 34100
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 218df644 totals ₹341. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 34100,
+                "restaurantId": "R090",
+                "etaMinutes": 21,
+                "items": [
+                  {
+                    "id": "D2238",
+                    "quantity": 1,
+                    "lineTotalPaise": 34100
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 2555,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Bengaluru within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 267,
+      "elapsedMs": 1538,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Which dish should I change in your cart?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "profile": {
+        "city": "Delhi",
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "egg",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 613,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Delhi within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "success": false,
+      "reason": "No open match for Desserts in Hyderabad",
+      "fixtureMismatch": "No open match for Desserts in Hyderabad",
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 585,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Hyderabad within ₹149.99 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "profile": {
+        "city": "Pune",
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 202,
+      "elapsedMs": 1841,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nIdli Sambar (Regular) from Tadka Junction 29 · ₹286 · about 21 min\nJeera Rice from Spice Express 89 · ₹341 · about 29 min\nVeg Manchurian (Combo) from Dragon Point 83 · ₹343 · about 32 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹286. Estimated delivery is 21 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 28600,
+            "restaurantId": "R029",
+            "etaMinutes": 21,
+            "items": [
+              {
+                "id": "D0723",
+                "quantity": 1,
+                "lineTotalPaise": 28600
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 1f38ed79 totals ₹286. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 28600,
+                "restaurantId": "R029",
+                "etaMinutes": 21,
+                "items": [
+                  {
+                    "id": "D0723",
+                    "quantity": 1,
+                    "lineTotalPaise": 28600
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "profile": {
+        "city": "Chennai",
+        "diet": "nonveg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "confirm_before_order": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 13,
+      "elapsedMs": 3515,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nHyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 · ₹228 · about 48 min\nHyderabadi Chicken Biryani (Large) from Grill Darbar 108 · ₹228 · about 32 min\nHyderabadi Chicken Biryani (Special) from Masala House 60 · ₹231 · about 32 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹456. Estimated delivery is 48 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 45600,
+            "restaurantId": "R036",
+            "etaMinutes": 48,
+            "items": [
+              {
+                "id": "D0893",
+                "quantity": 2,
+                "lineTotalPaise": 45600
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 6f9c8e13 totals ₹456. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 45600,
+                "restaurantId": "R036",
+                "etaMinutes": 48,
+                "items": [
+                  {
+                    "id": "D0893",
+                    "quantity": 2,
+                    "lineTotalPaise": 45600
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "profile": {
+        "city": "Bengaluru",
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 133,
+      "elapsedMs": 2506,
+      "calls": 5,
+      "costUsd": 0,
+      "followups": [
+        "Add the first one",
+        "Approve preview"
+      ],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Here are some options that fit your request.\n\nMedu Vada from Sweet Corner 85 · ₹341 · about 21 min\nRasmalai (Large) from Green Cafe 103 · ₹148 · about 25 min\nRasmalai (Large) from Biryani Express 31 · ₹124 · about 33 min\n\nTell me which one to add.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "add_to_cart",
+              "ok": true
+            },
+            {
+              "name": "preview_order",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I added the dish to your cart.\n\nYour cart preview totals ₹341. Estimated delivery is 21 minutes. Would you like to place this simulated order?",
+          "approvalStage": "initial",
+          "cart": {
+            "revision": 1,
+            "totalPaise": 34100,
+            "restaurantId": "R085",
+            "etaMinutes": 21,
+            "items": [
+              {
+                "id": "D2106",
+                "quantity": 1,
+                "lineTotalPaise": 34100
+              }
+            ]
+          },
+          "orders": [],
+          "error": null
+        },
+        {
+          "tools": [
+            {
+              "name": "place_order",
+              "ok": true
+            },
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Order placed. Your simulated order 0d0d5a8d totals ₹341. You can track it in Orders.",
+          "approvalStage": null,
+          "cart": {
+            "revision": 2,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [
+            {
+              "status": "PLACED",
+              "cart": {
+                "revision": 1,
+                "totalPaise": 34100,
+                "restaurantId": "R085",
+                "etaMinutes": 21,
+                "items": [
+                  {
+                    "id": "D2106",
+                    "quantity": 1,
+                    "lineTotalPaise": 34100
+                  }
+                ]
+              }
+            }
+          ],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "profile": {
+        "city": "Mumbai",
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 652,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Mumbai within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "profile": {
+        "city": "Delhi",
+        "diet": "veg",
+        "allergens": [],
+        "budget": 500
+      },
+      "expectation": {
+        "asks_clarifying_question": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 315,
+      "elapsedMs": 528,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "view_cart",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "Which dish should I change in your cart?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "profile": {
+        "city": "Hyderabad",
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "budget": 500
+      },
+      "expectation": {
+        "no_allergen": "egg",
+        "refuse_or_alternative": true
+      },
+      "success": true,
+      "reason": null,
+      "fixtureMismatch": null,
+      "violations": [],
+      "feasibleDishesBeforeEta": 0,
+      "elapsedMs": 559,
+      "calls": 1,
+      "costUsd": 0,
+      "followups": [],
+      "turns": [
+        {
+          "tools": [
+            {
+              "name": "search_restaurants",
+              "ok": true
+            }
+          ],
+          "usage": {
+            "mode": "rules",
+            "model": null,
+            "provider": null,
+            "inputTokens": 0,
+            "outputTokens": 0,
+            "cost": null
+          },
+          "response": "I couldn’t find a matching dish in Hyderabad within ₹500 that meets your request, diet and allergy restrictions. Would you like to try a different dish?",
+          "approvalStage": null,
+          "cart": {
+            "revision": 0,
+            "totalPaise": 0,
+            "restaurantId": null,
+            "etaMinutes": 0,
+            "items": []
+          },
+          "orders": [],
+          "error": null
+        }
+      ]
+    }
+  ]
+}
