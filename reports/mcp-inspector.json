@@ -1,0 +1,17 @@
+{
+  "client": "MCP Inspector 2.20.0",
+  "transport": "Streamable HTTP legacy handshake",
+  "authentication": "fresh evaluator bearer",
+  "discovery": 8,
+  "toolCallsPassed": [
+    "search_restaurants",
+    "get_menu",
+    "add_to_cart",
+    "view_cart",
+    "preview_order",
+    "place_order",
+    "track_order",
+    "cancel_order"
+  ],
+  "scope": "loopback production build"
+}

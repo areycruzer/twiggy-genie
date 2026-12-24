@@ -1,0 +1,11 @@
+.git
+.omo
+.data
+.env
+.env.*
+node_modules
+build
+dist
+test-results
+playwright-report
+reports
