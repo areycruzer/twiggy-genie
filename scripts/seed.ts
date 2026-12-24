@@ -26,7 +26,7 @@ const dish = z.object({
 const intent = z.object({
   id: z.number().int(),
   profile: z.object({ city: z.string(), diet: z.string(), allergens: z.array(z.string()), budget: z.number().optional() }),
-  text: z.string(), expect: z.record(z.unknown()),
+  text: z.string(), expect: z.record(z.string(), z.unknown()),
 });
 
 async function loadArchive() {
