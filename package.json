@@ -18,7 +18,8 @@
     "test:integration": "tsx --test tests/integration.test.ts",
     "test:e2e": "playwright test --config tests/playwright.config.ts",
     "smoke:mcp": "tsx tests/smoke.ts",
-    "eval": "tsx tests/eval.ts"
+    "eval": "tsx tests/eval.ts",
+    "build:vercel": "vite build --outDir public"
   },
   "dependencies": {
     "@ai-sdk/openai-compatible": "2.0.96",

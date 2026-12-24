@@ -10,3 +10,6 @@ test-results/
 .DS_Store
 
 .omo/
+.vercel
+.env*
+/public/

@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import type { z } from 'zod';
@@ -59,14 +60,22 @@ export type TraceTool = (name: ToolName, phase: 'start' | 'complete', ok?: boole
 type ToolContext = { readonly userId: string; readonly signal: AbortSignal; readonly trace: TraceTool };
 
 export async function withMcp<T>(context: ToolContext, run: (call: CallTool) => Promise<T>): Promise<T> {
-  const token = await mintToken(context.userId, 'internal');
   const client = new Client({ name: 'Genie Web', version: '1.0.0' });
+  const options = { signal: context.signal, timeout: 8000 };
+  let token: string | undefined;
   try {
-    // Use the same HTTP wire protocol and policies without routing user credentials through a public host.
-    const url = `http://127.0.0.1:${process.env.PORT ?? '3000'}/mcp`;
-    await client.connect(new StreamableHTTPClientTransport(new URL(url), {
-      requestInit: { headers: { Authorization: `Bearer ${token}` }, redirect: 'error' },
-    }), { signal: context.signal, timeout: 8000 });
+    if (process.env.VERCEL === '1') {
+      // A Vercel function has no loopback listener. Bind the same tools to the authenticated chat user.
+      const [local, remote] = InMemoryTransport.createLinkedPair();
+      await buildMcp(context.userId).connect(remote);
+      await client.connect(local, options);
+    } else {
+      token = await mintToken(context.userId, 'internal');
+      const url = `http://127.0.0.1:${process.env.PORT ?? '3000'}/mcp`;
+      await client.connect(new StreamableHTTPClientTransport(new URL(url), {
+        requestInit: { headers: { Authorization: `Bearer ${token}` }, redirect: 'error' },
+      }), options);
+    }
     const call: CallTool = async (name, args) => {
       context.trace(name, 'start');
       try {
@@ -95,7 +104,7 @@ export async function withMcp<T>(context: ToolContext, run: (call: CallTool) => 
     try {
       await client.close();
     } finally {
-      await revokeToken(token).catch(() => console.error('Could not revoke a short-lived internal token.'));
+      if (token) await revokeToken(token).catch(() => console.error('Could not revoke a short-lived internal token.'));
     }
   }
 }

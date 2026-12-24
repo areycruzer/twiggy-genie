@@ -16,6 +16,16 @@ This workspace contains a complete local build. The repo and production URL must
 
 The app uses same-process loopback HTTP between Genie and MCP. Choose a persistent service where the app owns a listening port. Keep the public host and model quota usable through January 31. [Render web services](https://render.com/docs/web-services) · [Render free service limits](https://render.com/docs/free)
 
+## Vercel and Neon
+
+The Vercel project serves Vite assets from the CDN and rewrites `/api/*`, `/healthz` and `/mcp` to one Express function in Singapore. Its internal Genie tool calls use the same MCP server and handlers through a linked in-process transport. External MCP clients use HTTPS with per-user bearer authentication. The Node and Docker entry point continues to use HTTP loopback for internal tools.
+
+Attach persistent PostgreSQL to the production environment. Seed it from a trusted release environment with `npm run db:migrate` and `npm run db:seed` against the direct connection, and use the pooled `DATABASE_URL` for the running app. Run migrations outside the Vercel build so new builds and previews do not write to production.
+
+On an enabled Vercel AI Gateway project, set `LLM_PROVIDER=vercel-ai-gateway` and `LLM_MODEL` to an authorized structured-output model. The AI SDK uses the project's OIDC credentials in production. An OpenAI-compatible model provider can instead use the configured `LLM_API_KEY`, `LLM_BASE_URL` and `LLM_MODEL` in the Vercel dashboard. With no model configuration, the live UI explicitly identifies rules mode and still supports ordering and MCP.
+
+Run `vercel build --prod` to inspect the production-shaped static and function outputs. Deploy with `vercel deploy --prod`, then run the hosted health, browser and MCP checks below. [Vercel Express](https://vercel.com/docs/frameworks/backend/express) · [Vercel CLI integration](https://vercel.com/docs/cli/integration) · [Vercel AI Gateway authentication](https://vercel.com/docs/ai-gateway/authentication-and-byok)
+
 ## Portal handoff
 
 The participant portal listed **27 December 2026 at 11:59 p.m. IST** when the brief was verified. It requires a public repo, live URL and a three-line description. Check both URLs before submitting. Present the sandbox demo access in the README, and keep the app accessible through January 31. [Participant portal](https://indiaaiopen.acciojob.com/aiopen/#submit)
